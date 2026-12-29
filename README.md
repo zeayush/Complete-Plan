@@ -24,7 +24,7 @@ The screenshots use made-up ticks.
 - **MMA has its own box every day.** Ticking it doesn't use up the workout.
 - **Meals, care and the journal follow the real date.** Monthly tasks appear on the 1st and stay until ticked.
 - **Summary** is a month calendar: words on the Mac, symbols on the iPhone. Clicking a day opens it, and past days can be edited.
-- **Gym** has every exercise, set and rep by stage, and every week in order. You can jump to any week.
+- **Gym** has every exercise, set and rep by stage, every run step by step, and every week in order. You can jump to any week.
 - The Mac app can also show today's list on the desktop.
 
 No points, streaks, badges or guilt messages.
@@ -40,7 +40,7 @@ The iPhone and Mac can sync directly over the same Wi-Fi. It is off until you tu
 The Mac app needs an Apple silicon Mac with macOS 13 or later, and Apple's Command Line Tools:
 
 ```bash
-./build.sh 2.0
+./build.sh 2.1
 ```
 
 The app is then at `build/Complete Plan.app`.
@@ -59,7 +59,11 @@ With a free Apple account, Apple lets the app open for 7 days at a time. `renew-
 ./test.sh
 ```
 
-This runs 60 checks of the plan and day rules, and 21 of the storage and sync, including 1,500 random edits across three devices.
+This runs 60 checks of the plan and day rules (64 with the run file, see below), and 21 of the storage and sync, including 1,500 random edits across three devices.
+
+## The run file
+
+The steps of each run come from the running apps I use, so they are not mine to publish and `Shared/runs.json` is left out of this repository. Without it the app builds and works as usual: the Runs tab is hidden and a run only shows its week and day.
 
 ## What's where
 

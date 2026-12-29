@@ -7,3 +7,4 @@ xcuserdata/
 project.xcworkspace/
 *.sqlite*
 *.mobileprovision
+Shared/runs.json

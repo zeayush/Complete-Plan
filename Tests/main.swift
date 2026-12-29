@@ -133,6 +133,18 @@ check("Summary: cards wait for three days and stay quiet when nothing is slippin
 let dir = URL(fileURLWithPath: a[3]).appendingPathComponent("store-\(getpid())")
 do { let s = try Store(directory: dir)
     try s.run("INSERT INTO log VALUES(?,?,?)", ["2026-12-28", "work", "It's “fine” 👍\nनमस्ते"]); try s.run("INSERT INTO ticks VALUES(?,?)", ["2026-12-28", "sleep"]) }
+// the runs, when the file from the running apps is there
+let runsFile = URL(fileURLWithPath: a[1]).deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Shared/runs.json")
+if FileManager.default.fileExists(atPath: runsFile.path) {
+    var q = plan; q.runs = try Plan.loadRuns(runsFile)
+    let all = q.runs.values.flatMap { $0 }.filter { !$0.steps.isEmpty }
+    check("Runs: 14 weeks of 10K, 12 of 21K, 16 of 42K, 152 runs", ["10K": 14, "21K": 12, "42K": 16].allSatisfy { k, n in (1...16).filter { q.runs["\(k) W\($0)"] != nil }.count == n } && all.count == 152)
+    let missing = plan.weeks.dropFirst().flatMap { w in w.workouts.compactMap(\.cardio).filter { q.run(w.appWeek, $0) == nil }.map { "\(w.appWeek) \($0)" } }
+    check("Every run in the plan opens to its steps", missing.isEmpty, "\(missing)")
+    check("Only the race weeks have days without a run, and their race is on D7", q.runs.filter { $0.value.contains { $0.steps.isEmpty } }.keys.sorted() == ["21K W12", "42K W16"] && q.run("21K W12", "D7")?.minutes == 145 && q.run("42K W16", "D7")?.minutes == 260 && q.run("21K W12", "D6")?.instead != nil)
+    check("Runs read and add up as in the running app", q.run("10K W1", "D1")?.line == "6 × (1 min run + 1.5 min walk)" && q.run("10K W1", "D1")?.minutes == 25 && q.run("21K W10", "D4")?.minutes == 49.5 && q.run("42K W15", "D2")?.minutes == 72 && q.run("42K W11", "D2")?.minutes == 130)
+} else { print("SKIPPED the 4 checks of the runs: Shared/runs.json is not here") }
+
 let s2 = try Store(directory: dir)
 check("Boxes and ticks survive closing and reopening the data file", try s2.rows("SELECT value FROM log").first?["value"] == "It's “fine” 👍\nनमस्ते" && s2.rows("SELECT * FROM ticks").count == 1)
 let j = try JSONSerialization.jsonObject(with: s2.backup(exportedAt: Date())) as! [String: Any], t = j["tables"] as! [String: [[String: String]]]

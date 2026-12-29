@@ -16,6 +16,7 @@ DEVELOPER_DIR=/Library/Developer/CommandLineTools swiftc $opt -parse-as-library 
 wait
 cp Resources/App.icns "$app/Contents/Resources/"
 cp Resources/plan.json "$app/Contents/Resources/"
+[[ -f Shared/runs.json ]] && cp Shared/runs.json "$app/Contents/Resources/"
 cat > "$app/Contents/Info.plist" <<P
 <?xml version="1.0" encoding="UTF-8"?><!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>

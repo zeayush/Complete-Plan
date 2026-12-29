@@ -56,9 +56,10 @@ final class Model: ObservableObject {
     static var dataDirectory: URL = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("Complete Plan")
 
     private init() {
-        guard let url = Bundle.main.url(forResource: "plan", withExtension: "json"), let p = try? Plan.load(url) else {
+        guard let url = Bundle.main.url(forResource: "plan", withExtension: "json"), var p = try? Plan.load(url) else {
             fatalError("plan.json is missing from the app")
         }
+        if let u = Bundle.main.url(forResource: "runs", withExtension: "json"), let r = try? Plan.loadRuns(u) { p.runs = r }
         plan = p; today = Day(Clock.now)
         do { let s = try Store(directory: Model.dataDirectory); store = s; try load(s); sync = try SyncData(store: s) }
         catch { store = nil; problem = "Your saved data could not be opened, so nothing you change now will be kept. \(error.localizedDescription)" }

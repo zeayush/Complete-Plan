@@ -9,9 +9,10 @@ struct GymView: View {
             HStack {
                 Text("Gym").font(.title2.weight(.semibold))
                 Spacer()
-                Picker("Section", selection: $tab) { ForEach(["Exercises", "Weeks"] + (m.oldWorkouts.isEmpty ? [] : ["Old plan"]), id: \.self) { Text($0) } }.pickerStyle(.segmented).labelsHidden().fixedSize()
+                Picker("Section", selection: $tab) { ForEach(["Exercises"] + (m.plan.runs.isEmpty ? [] : ["Runs"]) + ["Weeks"] + (m.oldWorkouts.isEmpty ? [] : ["Old plan"]), id: \.self) { Text($0) } }.pickerStyle(.segmented).labelsHidden().fixedSize()
             }
             switch tab {
+            case "Runs": Runs()
             case "Weeks": GymWeeks()
             case "Old plan": OldPlan()
             default: Exercises()
@@ -53,6 +54,46 @@ private struct Exercises: View {
                 Text("The 5-min cooldown comes after gym + cardio, and after MMA.").font(.caption).foregroundColor(.secondary).padding(.vertical, 14)
             }.padding(.trailing, Size.side * 0.7)
         }
+    }
+}
+
+/// Every run of the three running apps. Opens at the one you are in.
+private struct Runs: View {
+    @EnvironmentObject var m: Model
+    @State private var open: Set<String>?
+    var body: some View {
+        let now = m.builder.planWeek(on: m.today)?.appWeek ?? "", apps = ["10K", "21K", "42K"], here = apps.first { now.hasPrefix($0) }, shown = open ?? Set([here ?? "10K"])
+        ScrollViewReader { proxy in
+            ScrollView {
+                VStack(alignment: .leading, spacing: 0) {
+                    Text("Every run also has a 5 min warm-up and a 5 min cool-down, counted in its total.").font(.callout).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true).padding(.bottom, 6)
+                    ForEach(apps, id: \.self) { a in
+                        let on = shown.contains(a)
+                        Button { var x = shown; if on { x.remove(a) } else { x.insert(a) }; open = x } label: {
+                            HStack { Text(a).font(.headline); if a == here { Text("You're here").font(.caption).foregroundColor(.accent2) }; Spacer(); Image(systemName: on ? "chevron.down" : "chevron.right").font(.caption).foregroundColor(.secondary) }.padding(.vertical, 12).contentShape(Rectangle())
+                        }.buttonStyle(.plain).accessibilityValue(on ? "Open" : "Closed")
+                        if on { ForEach(1...16, id: \.self) { w in if let r = m.plan.runs["\(a) W\(w)"] { RunWeek(title: "\(a) W\(w)", runs: r, current: now == "\(a) W\(w)").id("\(a) W\(w)") } } }
+                        Divider()
+                    }
+                }.padding(.trailing, Size.side * 0.7)
+            }.onAppear { if here != nil, !now.hasSuffix(" W1") { DispatchQueue.main.async { proxy.scrollTo(now, anchor: .center) } } }
+        }
+    }
+}
+private struct RunWeek: View {
+    let title: String, runs: [Plan.Run], current: Bool
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack { Text(title).fontWeight(.semibold).monospacedDigit(); Spacer(); if current { Text("You're here").font(.caption).foregroundColor(.accent2) } }
+            ForEach(runs, id: \.day) { r in
+                HStack(alignment: .firstTextBaseline, spacing: 10) {
+                    Text(r.day).foregroundColor(.secondary).monospacedDigit().frame(width: 28, alignment: .leading)
+                    Text(r.instead ?? r.line.replacingOccurrences(of: " min ", with: "\u{a0}min\u{a0}").replacingOccurrences(of: " × ", with: "\u{a0}×\u{a0}"))   // lines never break inside "3 min run".fixedSize(horizontal: false, vertical: true)
+                    Spacer(minLength: 0)
+                    if !r.steps.isEmpty { Text("\(Plan.Run.text(r.minutes)) min").fontWeight(.semibold).monospacedDigit().fixedSize() }
+                }.accessibilityElement(children: .combine)
+            }
+        }.padding(.vertical, 10).padding(.horizontal, 8).background(RoundedRectangle(cornerRadius: 6).fill(current ? Color.accent2.opacity(0.14) : .clear))
     }
 }
 

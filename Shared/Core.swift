@@ -79,6 +79,25 @@ struct Plan: Decodable {
     }
     struct Treadmill: Decodable { let time: String, incline: String, speed: String, note: String
         enum CodingKeys: String, CodingKey { case time = "Time", incline = "Incline", speed = "Speed", note } }
+    /// One day of a running app. Every run also has a 5 min warm-up and a 5 min cool-down.
+    struct Run: Decodable {
+        struct Part: Decodable { let min: Double, kind: String }
+        struct Step: Decodable { let times: Int, parts: [Part] }
+        let day: String, steps: [Step], instead: String?
+        var minutes: Double { 10 + steps.reduce(0) { $0 + Double($1.times) * $1.parts.reduce(0) { $0 + $1.min } } }
+        static func text(_ n: Double) -> String { n == n.rounded() ? "\(Int(n))" : "\(n)" }
+        /// "20 min run, 6 × (3 min faster run + 2 min run), 20 min run"
+        var line: String {
+            steps.map { s in
+                let p = s.parts.map { "\(Run.text($0.min)) min \($0.kind)" }.joined(separator: " + ")
+                return s.times == 1 ? p : "\(s.times) × (\(p))"
+            }.joined(separator: ", ")
+        }
+    }
+    /// What each day of the running apps holds, by app week such as "10K W1". Empty when runs.json is not there.
+    var runs: [String: [Run]] = [:]
+    func run(_ appWeek: String, _ day: String) -> Run? { runs[appWeek]?.first { $0.day == day } }
+    static func loadRuns(_ url: URL) throws -> [String: [Run]] { try JSONDecoder().decode([String: [Run]].self, from: Data(contentsOf: url)) }
     let weeks: [Week], sessions: [String: Session], starNote: String, treadmill: Treadmill, diet: Diet, care: Care
     /// Names of the workouts in the plan before this one, by "week.position". Only used to show what was ticked back then.
     let oldLabels: [String: String]
