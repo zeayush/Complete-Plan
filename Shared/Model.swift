@@ -35,7 +35,12 @@ final class Model: ObservableObject {
     @Published private(set) var dueDone: [String: Set<Day>] = [:]
     @Published private(set) var settings: [String: String] = [:]
     @Published var problem: String?
+    /// The Mac opens on the Summary, the iPhone on Today.
+    #if os(macOS)
     @Published var screen: Screen = .summary
+    #else
+    @Published var screen: Screen = .today
+    #endif
     /// The past day opened from the Summary.
     @Published var openDay: Day?
     @Published var detail: WorkoutRef?
@@ -190,7 +195,7 @@ final class Model: ObservableObject {
         let start = firstUsed ?? today
         var out: [Day: DayTally] = [:]
         for d in allDays where d >= start && d <= today {
-            out[d] = Tally.day(items: items(d), ticks: ticks[d] ?? [], trained: workouts.values.filter { $0 == d }.count + old(on: d).count, due: { self.dueDone[$0]?.contains(d) ?? false })
+            out[d] = Tally.day(items: items(d), ticks: ticks[d] ?? [], trained: workouts.values.filter { $0 == d }.count + old(on: d).count, boxes: boxes(on: d), due: { self.dueDone[$0]?.contains(d) ?? false })
         }
         tallyCache = out; return out
     }
@@ -254,9 +259,15 @@ final class Model: ObservableObject {
         if let value { write("INSERT OR REPLACE INTO settings VALUES(?,?)", [name, value]) } else { write("DELETE FROM settings WHERE name=?", [name]) }
         changed()
     }
+    /// Work, Content and Creative count when something is written in them. Calories and protein count together, as Diet.
+    static let written = ["work", "content", "creative"]
+    func isWritten(_ field: String, on d: Day) -> Bool { !note(field, on: d).trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+    func dietDone(on d: Day) -> Bool { builder.diet(on: d).done(calories: note("calories", on: d), protein: note("protein", on: d)) }
+    func boxes(on d: Day) -> Count { Count(done: Model.written.filter { isWritten($0, on: d) }.count + (dietDone(on: d) ? 1 : 0), total: Model.written.count + 1) }
     /// A workout and MMA only count once they are done, so a day without them can still be full.
     var progressToday: (done: Int, total: Int) {
-        let i = items(today).filter { !($0.isWorkout || $0.id == "mma") || isDone($0, on: today) }; return (i.filter { isDone($0, on: today) }.count, i.count)
+        let i = items(today).filter { !($0.isWorkout || $0.id == "mma") || isDone($0, on: today) }; let b = i.isEmpty ? Count() : boxes(on: today)
+        return (i.filter { isDone($0, on: today) }.count + b.done, i.count + b.total)
     }
     func showWorkout(_ r: WorkoutRef) { detail = r; openMain() }
 

@@ -37,6 +37,13 @@ struct FoodView: View {
     var body: some View {
         let d = m.plan.diet
         VStack(alignment: .leading, spacing: 20) {
+            if m.today >= Plan.begins {
+                VStack(alignment: .leading, spacing: 6) {
+                    EatToday()
+                    HStack(spacing: 10) { NumberBox(title: "Calories", unit: "kcal", key: "calories", day: m.today); NumberBox(title: "Protein", unit: "g", key: "protein", day: m.today) }.frame(width: 260)
+                    DietLine(day: m.today)
+                }
+            }
             Grid(alignment: .topLeading, horizontalSpacing: 20, verticalSpacing: 9) {
                 head(["Day", "Snack, with coffee", "Lunch", "Dinner", "Day total, weeks 1–19"])
                 ForEach(Day.names, id: \.self) { k in
@@ -67,31 +74,53 @@ struct CareView: View {
         let c = m.plan.care, gear = c.daily["After training"]![4]
         LazyVGrid(columns: [GridItem(.adaptive(minimum: 320), spacing: 28, alignment: .topLeading)], alignment: .leading, spacing: 24) {
             Group {
-            list("Every day", ["7–8 hrs sleep", "SkinCare", "Reading"])
-            list("SkinCare · Morning", ["Cleanser", from("Vitamin C serum", "vitaminC"), "Moisturizer", c.daily["Morning"]![1], c.daily["Morning"]![2]])
-            list("SkinCare · After shower", [from("AHA-BHA body wash on chest and back, MMA days + Sunday", "bodywash"), "Normal moisturizer on forearm + buttock patches"])
-            list("SkinCare · Night", ["Cleanser", from("Face exfoliation, Sunday", "exfoliation"), from("Retinoid, Mon + Fri until 24 Jan 2027, then Mon/Wed/Fri", "retinoid"), "Moisturizer on face, neck and under eyes", from("Moisturizer on hands + feet", "handsFeet")])
-            list("After gym + cardio, and after MMA · " + Cooldown.title, Cooldown.details[0].lines)
+            VStack(alignment: .leading, spacing: 6) {
+                list("Every day", [Row("7–8 hrs sleep", "sleep"), Row("SkinCare", "skincare"), Row("Reading", "reading")])
+                auto("Work, when you write in its box", m.isWritten("work", on: m.today)); auto("Content, when you write in its box", m.isWritten("content", on: m.today)); auto("Creative, when you write in its box", m.isWritten("creative", on: m.today))
+                auto("Diet, from calories and protein", m.dietDone(on: m.today))
+            }
+            list("SkinCare · Morning", rows(["Cleanser", from("Vitamin C serum", "vitaminC"), "Moisturizer", c.daily["Morning"]![1], c.daily["Morning"]![2]]))
+            list("SkinCare · After shower", rows([from("AHA-BHA body wash on chest and back, MMA days + Sunday", "bodywash"), "Normal moisturizer on forearm + buttock patches"]))
+            list("SkinCare · Night", rows(["Cleanser", from("Face exfoliation, Sunday", "exfoliation"), from("Retinoid, Mon + Fri until 24 Jan 2027, then Mon/Wed/Fri", "retinoid"), "Moisturizer on face, neck and under eyes", from("Moisturizer on hands + feet", "handsFeet")]))
+            list("After gym + cardio, and after MMA", [Row(Cooldown.title, "cooldown")] + rows(Cooldown.details[0].lines))
             }
             Group {
-            list("Tue, Thu, Sat, Sun", ["Shampoo + conditioner"])
-            list("Sunday", ["Nails", "Wash towels", "Clean MMA gear", from(c.weekly[7], "shoes"), "Trim chest, stomach, armpits · from week 44"], "MMA gear: \(gear). \(c.weekly[6]).")
-            list("1st of the month", ["Beard + hair trim", c.monthly[1], c.monthly[2], c.monthly[4] + " (Jan, Apr, Jul, Oct)", c.monthly[6] + " (Jan, Jul)"])
-            list("Beard + hair trim", ["Haircut", "Beard trim + clean neck and cheek lines", from("Eyebrows, nose + ear hair", "brows")])
-            list("Occasional", ["Change bedsheet + pillowcase, first Sunday of the month", c.monthly[5]])
-            list("Full body check · once", c.yearly + ["Skin check: ringworm, ingrown hairs, ear swelling"], c.yearlyNote)
-            list(from("Always", "always"), c.always)
+            list("Tue, Thu, Sat, Sun", [Row("Shampoo + conditioner", "hair")])
+            list("Sunday", [Row("Nails", "sun.nails"), Row("Wash towels", "sun.towels"), Row("Clean MMA gear", "sun.gear"), Row(from(c.weekly[7], "shoes"), "sun.shoes"), Row("Trim chest, stomach, armpits · from week 44", "sun.chest")], "MMA gear: \(gear). \(c.weekly[6]).")
+            list("1st of the month", [Row("Beard + hair trim", "due.trim"), Row(c.monthly[1], "due.photos"), Row(c.monthly[2], "due.shoes"), Row(c.monthly[4] + " (Jan, Apr, Jul, Oct)", "due.mouthguard"), Row(c.monthly[6] + " (Jan, Jul)", "due.dentist")])
+            list("Beard + hair trim", rows(["Haircut", "Beard trim + clean neck and cheek lines", from("Eyebrows, nose + ear hair", "brows")]))
+            list("Occasional", [Row("Change bedsheet + pillowcase, first Sunday of the month", "due.bedsheet"), Row(c.monthly[5], "due.clothes")])
+            list("Once", [Row("Full body check", "due.body")] + rows(c.yearly + ["Skin check: ringworm, ingrown hairs, ear swelling"]), c.yearlyNote)
+            list(from("Always", "always"), rows(c.always))
             }
         }
+    }
+    /// A line of the care plan. Those with an id get a tick box on the days they are on the checklist.
+    struct Row { let text: String, id: String?; init(_ t: String, _ i: String? = nil) { text = t; id = i } }
+    func rows(_ l: [String]) -> [Row] { l.map { Row($0) } }
+    /// Ticks itself, from what is written on the Today page.
+    @ViewBuilder func auto(_ t: String, _ done: Bool) -> some View {
+        let on = m.today >= Plan.begins
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+            if on { Image(systemName: done ? "checkmark" : "minus").font(.system(size: Size.tick * 0.8)).foregroundColor(done ? .accent2 : .secondary).frame(width: Size.tick).accessibilityLabel(done ? "Done" : "Not done") }
+            Text(t).fixedSize(horizontal: false, vertical: true)
+        }.accessibilityElement(children: .combine)
     }
     /// Adds the date to anything that has not started yet.
     func from(_ t: String, _ id: String) -> String {
         guard let u = m.builder.comingUp(on: m.today).first(where: { $0.id == id }) else { return t }
         return "\(t) · from \(u.firstShown.short)"
     }
-    func list(_ t: String, _ r: [String], _ note: String? = nil) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(t).font(.headline); ForEach(r, id: \.self) { Text($0).fixedSize(horizontal: false, vertical: true) }
+    func list(_ t: String, _ r: [Row], _ note: String? = nil) -> some View {
+        let today = m.items(m.today), ids = Set(today.map(\.id)), ticks = r.contains { $0.id.map(ids.contains) ?? false }
+        return VStack(alignment: .leading, spacing: 6) {
+            Text(t).font(.headline)
+            ForEach(r.indices, id: \.self) { i in
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    if let x = today.first(where: { $0.id == r[i].id }) { Tick(done: m.isDone(x, on: m.today), label: x.title) { m.toggle(x, on: m.today) }.frame(width: Size.tick) } else if ticks { Color.clear.frame(width: Size.tick, height: 1) }
+                    Text(r[i].text).fixedSize(horizontal: false, vertical: true)
+                }
+            }
             if let note { Text(note).font(.caption).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true) }
         }
     }

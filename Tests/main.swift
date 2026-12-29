@@ -7,12 +7,12 @@ func check(_ name: String, _ ok: Bool, _ detail: @autoclosure () -> String = "")
     if ok { passed += 1; print("PASS", name) } else { failed += 1; print("FAIL", name, "|", detail()) }
 }
 let base = ["7–8 hrs sleep", "SkinCare", "Reading"], sh = "Shampoo + conditioner", sun = ["Nails", "Wash towels", "Clean MMA gear"], m = plan.care.monthly
-let d0 = Plan.begins, today = Day(2026, 12, 29)
+let d0 = Plan.begins, today = Day(2026, 12, 30), firstMonday = Day(2026, 12, 28)
 func key(_ s: DayBuilder.Slot?) -> String { s.map(DayBuilder.id) ?? "-" }
 /// One plan week finished in each real week, all care done the day before.
 func reach(_ week: Int) -> (DayBuilder, Day) {
-    var b = DayBuilder(plan: plan); let mon = d0.adding(days: 7 * (week - 1))
-    for w in plan.weeks where w.week < week { for i in w.workouts.indices { b.workoutDone["\(w.week).\(i)"] = d0.adding(days: 7 * (w.week - 1) + (w.week == 1 ? i + 1 : i * 2)) } }
+    var b = DayBuilder(plan: plan); let mon = firstMonday.adding(days: 7 * (week - 1))
+    for w in plan.weeks where w.week < week { for i in w.workouts.indices { b.workoutDone["\(w.week).\(i)"] = firstMonday.adding(days: 7 * (w.week - 1) + (w.week == 1 ? i + 1 : i * 2)) } }
     for t in b.dueTasks(on: mon) { b.dueDone[t.id] = [mon.adding(days: -1)] }
     return (b, mon)
 }
@@ -30,7 +30,8 @@ check("Cooldown: 7 stretches, knees to chest right after the lying hamstring str
 check("The separate 4-minute stretch is gone", plan.sessions.values.allSatisfy { $0.cooldown == nil })
 // the days in the brief
 var z = DayBuilder(plan: plan)
-check("Today, 29 Dec: first walk, MMA suggested on top", titles(z, today) == base + ["MMA", "Treadmill walk 1 + Novice 0", sh, "Full body check"] && item(z, today, "mma")?.note == "Suggested" && item(z, today, "gym.1.0")?.note == nil, "\(titles(z, today))")
+check("29 Dec is blank: no list, no week", titles(z, Day(2026, 12, 29)).isEmpty && z.header(Day(2026, 12, 29)).isEmpty)
+check("Day 1, 30 Dec: first walk, MMA below it", titles(z, today) == base + ["Treadmill walk 1 + Novice 0", "MMA", "Full body check"] && item(z, today, "mma")?.note == nil && item(z, today, "gym.1.0")?.note == nil, "\(titles(z, today))")
 for (w, label) in [(2, "D1 + Novice 0"), (3, "D2 + Novice 0"), (10, "D1 + Beginner 1"), (20, "D1"), (21, "Novice 1 B"), (44, "D1 + Novice 1 B"), (48, "D1 + Novice 2 B")] {
     let (b, d) = reach(w), extra = w == 10 ? ["Beard + hair trim", m[1], m[2]] : []
     check("First workout of week \(w): \(label)", titles(b, d) == base + [label, "MMA"] + extra && b.header(d).hasPrefix("Week \(w) · "), "\(b.header(d)) \(titles(b, d))")
@@ -114,8 +115,15 @@ check("Coming up lists 8 on day 1, none at the end", e.comingUp(on: d0).count ==
 e.early["vitaminC"] = d0
 check("Start now adds vitamin C today and clears it from Coming up", e.skinCare(d0)[0].lines.contains("Vitamin C serum") && e.comingUp(on: d0).count == 7)
 let menu = e.tomorrowsMenu(on: d0)!
-check("Tomorrow's menu on 28 Dec", menu == Menu(snack: "2 boiled eggs", lunch: "Soya keema matar 160 g, 1 roti, 150 g curd", dinner: "Chicken curry 150 g, 145 g rice", also: "Shake, milk and fruit, plus 1 extra before MMA", total: "2,020 kcal, 178 g protein"), "\(menu)")
-check("Nothing shown before 28 December 2026", e.build(Day(2026, 12, 27)).isEmpty)
+check("Tomorrow's menu on 30 Dec", menu == Menu(snack: "30 g roasted chana", lunch: "Chicken tikka rolls: 150 g chicken, 2 rotis, 100 g curd dip", dinner: "Egg curry, 4 eggs, 115 g rice", also: "Shake, milk and fruit, plus 1 extra before MMA", total: "2,040 kcal, 164 g protein"), "\(menu)")
+check("Nothing shown before 30 December 2026", (20...29).allSatisfy { e.build(Day(2026, 12, $0)).isEmpty } && !e.build(d0).isEmpty)
+// diet: calories and protein as one
+let dt = z.diet(on: today)
+check("Diet on day 1 uses the menu's own total: 1,910 kcal and 162 g", dt == Diet(kcal: 1910, protein: 162) && dt.total == "1,910 kcal, 162 g protein" && dt.least == 130 && dt.most == 194, dt.text)
+let meals: [(String, String, Bool)] = [("1910", "162", true), ("1911", "162", false), ("1,500", "130", true), ("1500", "129", false), ("1500", "194", true), ("1500", "195", false), ("1900 kcal", "150 g", true), ("600+700+500", "50+60+40", true), ("", "162", false), ("1900", "", false), ("", "", false), ("lots", "162", false), (" 1900 ", " 162 ", true)]
+check("Diet: over the calories, protein more than 20% off, or blank is not done", meals.allSatisfy { dt.done(calories: $0.0, protein: $0.1) == $0.2 }, "\(meals.filter { dt.done(calories: $0.0, protein: $0.1) != $0.2 })")
+check("Diet matches the menu shown the evening before, for 600 days", (0..<600).allSatisfy { n in let d = d0.adding(days: n), t = z.diet(on: d.adding(days: 1)); return z.tomorrowsMenu(on: d)!.total.contains(t.total) })
+check("Diet: MMA and a long run raise the day's total only when done", { var b = w20; let d = e20; let plain = b.diet(on: d); b.mmaDone = [d]; let m = b.diet(on: d); b.mmaDone = []; b.workoutDone["20.2"] = d; let l = b.diet(on: d); return m == Diet(kcal: plain.kcal + 100, protein: plain.protein + 2) && l == Diet(kcal: plain.kcal + 200, protein: plain.protein + 4) }())
 let sums: [(String, Double?)] = [("450", 450), ("₹1,200", 1200), ("1,20,000", 120000), ("99.50", 99.5), ("200 + 150", 350), ("Rs. 80", 80), ("450/-", 450), ("0", 0), ("lunch", nil), ("200 150", nil), ("50,20", nil), ("-5", nil), ("", nil), ("200+", nil)]
 check("Amounts are read exactly or not at all", sums.allSatisfy { Amount.parse($0.0) == $0.1 }, "\(sums.filter { Amount.parse($0.0) != $0.1 })")
 check("Amounts are written the Indian way", Amount.text(120000) == "₹1,20,000" && Amount.text(99.5) == "₹99.5" && Amount.text(0) == "₹0")
@@ -129,6 +137,8 @@ check("Summary: a workout and MMA each count when done, with MMA's cooldown", ta
 check("Summary: the percentage is for daily habits only", Tally.total([tally(mon3, ["sleep", "mma"], trained: 1)]) == C(1, 4))
 let good: DayTally = [.sleep: C(1, 1), .reading: C(0, 1), .training: C(1, 1)], full: DayTally = [.sleep: C(1, 1), .reading: C(1, 1)]
 check("Summary: cards wait for three days and stay quiet when nothing is slipping", Tally.bestAndWorst([good, good]).best == nil && Tally.bestAndWorst([good, good, full]).worst?.0 == .reading && Tally.bestAndWorst([good, good, full]).best?.0 == .sleep && Tally.bestAndWorst([full, full, full]).worst == nil)
+let boxed = Tally.day(items: w3.build(mon3), ticks: ["sleep", "skincare", "reading"], trained: 0, boxes: C(1, 4), due: { _ in false })
+check("Summary: Work, Content, Creative and Diet count as four more", Tally.total([boxed]) == C(4, 7) && boxed[.other] == C(1, 4))
 // storage
 let dir = URL(fileURLWithPath: a[3]).appendingPathComponent("store-\(getpid())")
 do { let s = try Store(directory: dir)

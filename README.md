@@ -22,6 +22,7 @@ The screenshots use made-up ticks.
 - **Training waits for you.** The app always shows the next unticked workout, in order. Week numbers are serial numbers, not dates: nothing is ever late, and there is no end date.
 - **One workout a day.** After ticking it, the next one comes tomorrow, or straight away with "Do another today".
 - **MMA has its own box every day.** Ticking it doesn't use up the workout.
+- **The day's count** includes Work, Content and Creative once something is written in them, and Diet once calories are within the day's total and protein is within 20% of it.
 - **Meals, care and the journal follow the real date.** Monthly tasks appear on the 1st and stay until ticked.
 - **Summary** is a month calendar: words on the Mac, symbols on the iPhone. Clicking a day opens it, and past days can be edited.
 - **Gym** has every exercise, set and rep by stage, every run step by step, and every week in order. You can jump to any week.
@@ -40,7 +41,7 @@ The iPhone and Mac can sync directly over the same Wi-Fi. It is off until you tu
 The Mac app needs an Apple silicon Mac with macOS 13 or later, and Apple's Command Line Tools:
 
 ```bash
-./build.sh 2.2
+./build.sh 2.3
 ```
 
 The app is then at `build/Complete Plan.app`.
@@ -59,7 +60,7 @@ With a free Apple account, Apple lets the app open for 7 days at a time. `renew-
 ./test.sh
 ```
 
-This runs 62 checks of the plan and day rules (66 with the run file, see below), and 21 of the storage and sync, including 1,500 random edits across three devices.
+This runs 68 checks of the plan and day rules (72 with the run file, see below), and 21 of the storage and sync, including 1,500 random edits across three devices.
 
 ## The run file
 

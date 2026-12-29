@@ -108,7 +108,7 @@ struct Plan: Decodable {
         ("Week 1 · Treadmill", 1...1, ["Novice 0"]), ("Weeks 2–9 · 10K", 2...9, ["Novice 0"]), ("Weeks 10–19 · 10K", 10...19, ["Beginner 1", "Beginner 2", "Beginner 3"]),
         ("Weeks 20–47 · 21K, then 42K", 20...47, ["Novice 1 A", "Novice 1 B", "Intermediate 1", "Intermediate 2"]), ("From week 48 · 42K", 48...75, ["Novice 2 A", "Novice 2 B", "Advanced 1", "Advanced 2"])]
     /// Care, meals and the journal follow the calendar from this day on, with no end.
-    static let begins = Day(2026, 12, 28)
+    static let begins = Day(2026, 12, 30)
     var totalWorkouts: Int { weeks.reduce(0) { $0 + $1.workouts.count } }
     static func load(_ url: URL) throws -> Plan { try JSONDecoder().decode(Plan.self, from: Data(contentsOf: url)) }
 }
@@ -126,6 +126,25 @@ struct Item: Codable, Equatable, Identifiable {
     var isDue: Bool { id.hasPrefix("due.") }
 }
 struct Menu: Equatable { let snack, lunch, dinner, also, total: String }
+
+/// Calories and protein count as one: calories not above the day's total, and protein within 20% of it. Blank or unreadable is not done.
+struct Diet: Equatable {
+    let kcal: Int, protein: Int
+    var least: Int { Int((Double(protein) * 0.8).rounded(.up)) }
+    var most: Int { Int((Double(protein) * 1.2).rounded(.down)) }
+    var total: String { "\(DayBuilder.thousands(kcal)) kcal, \(protein) g protein" }
+    var text: String { "\(DayBuilder.thousands(kcal)) kcal or less, \(least)–\(most) g protein" }
+    func done(calories: String, protein p: String) -> Bool {
+        guard let k = Diet.read(calories, "kcal"), let g = Diet.read(p, "g") else { return false }
+        return k <= Double(kcal) && g >= Double(protein) * 0.8 && g <= Double(protein) * 1.2
+    }
+    /// 1900, 1,900, 1900 kcal or 600+700+500.
+    static func read(_ t: String, _ unit: String) -> Double? {
+        var s = t.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        if s.hasSuffix(unit) { s = String(s.dropLast(unit.count)) }
+        return Amount.parse(s)
+    }
+}
 
 struct DayBuilder {
     let plan: Plan
@@ -261,11 +280,22 @@ struct DayBuilder {
         return Menu(snack: m.snack, lunch: join(m.lunch), dinner: join(m.dinner), also: also, total: total(t.weekday, week: week, mma: mma, longRun: false) + (x?.workout.longRun == true ? ". With \(x!.workout.label): " + total(t.weekday, week: week, mma: mma, longRun: true) : ""))
     }
     func total(_ weekday: String, week: Int, mma: Bool, longRun: Bool) -> String {
+        let m = plan.diet.menu[weekday]!
+        if week <= 19, mma == ["Tue", "Thu", "Sat"].contains(weekday), !longRun { return "\(m.kcal), \(m.protein)" }
+        let t = amounts(weekday, week: week, mma: mma, longRun: longRun)
+        return "about \(DayBuilder.thousands(t.kcal)) kcal, \(t.protein) g protein"
+    }
+    static func thousands(_ k: Int) -> String { k < 1000 ? "\(k)" : "\(k / 1000),\(String(format: "%03d", k % 1000))" }
+    func amounts(_ weekday: String, week: Int, mma: Bool, longRun: Bool) -> (kcal: Int, protein: Int) {
         let m = plan.diet.menu[weekday]!, usual = ["Tue", "Thu", "Sat"].contains(weekday)
-        if week <= 19, mma == usual, !longRun { return "\(m.kcal), \(m.protein)" }
         let number = { (s: String) in Int(s.filter(\.isNumber))! }, extras = (mma ? 1 : 0) - (usual ? 1 : 0) + (longRun ? 2 : 0)
         let k = number(m.kcal) + extras * DayBuilder.extra.kcal + (week >= 48 ? DayBuilder.milkAndExtra.kcal : 0)
         let p = number(m.protein) + extras * DayBuilder.extra.protein + (week >= 48 ? DayBuilder.milkAndExtra.protein : 0)
-        return "about \(k / 1000),\(String(format: "%03d", k % 1000)) kcal, \(p) g protein"
+        return (k, p)
+    }
+    /// What a day's food adds up to: the same numbers as its menu. The extras for a long run count once it is ticked, and those for MMA when it is suggested or ticked.
+    func diet(on day: Day) -> Diet {
+        let done = done(on: day), t = amounts(day.weekday, week: workouts(on: day).first?.week ?? plan.weeks.count, mma: mmaDone.contains(day) || mmaSuggested(on: day), longRun: done.contains { $0.workout.longRun })
+        return Diet(kcal: t.kcal, protein: t.protein)
     }
 }

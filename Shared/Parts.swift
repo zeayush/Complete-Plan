@@ -125,13 +125,23 @@ struct Below: View {
     }
 }
 
+/// The day's recommended calories and protein.
+struct EatToday: View {
+    @EnvironmentObject var m: Model
+    var body: some View {
+        if m.today >= Plan.begins { (Text("Eat today: ").foregroundColor(.secondary) + Text(m.builder.diet(on: m.today).total).fontWeight(.semibold)).monospacedDigit().fixedSize(horizontal: false, vertical: true) }
+    }
+}
 struct Progress2: View {
     @EnvironmentObject var m: Model
     var body: some View {
         let t = m.progressToday
+        VStack(alignment: .leading, spacing: 8) {
+        EatToday()
         HStack(spacing: 18) {
             VStack(alignment: .leading, spacing: 3) { Text("Workouts done").font(.caption).foregroundColor(.secondary); Text("\(m.workouts.count)").fontWeight(.semibold).monospacedDigit(); Color.clear.frame(height: 6) }.fixedSize().accessibilityElement(children: .combine)
             if t.total > 0 { bar("Today", "\(t.done) of \(t.total) done", t.done, t.total) }
+        }
         }
     }
     func bar(_ title: String, _ text: String, _ a: Int, _ b: Int) -> some View {
@@ -151,30 +161,50 @@ struct Progress2: View {
 /// Work, Content, Creative, Thoughts, Calories, Protein and Spent. Every keystroke is saved.
 struct Boxes: View {
     @EnvironmentObject var m: Model
-    let day: Day; var small: CGFloat = 70, large: CGFloat = 150
+    let day: Day; var small: CGFloat = 70, large: CGFloat = 120
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            editor("Work", small, Binding(get: { m.note("work", on: day) }, set: { m.setNote("work", $0, on: day) }))
-            editor("Content", small, Binding(get: { m.note("content", on: day) }, set: { m.setNote("content", $0, on: day) }))
-            editor("Creative", small, Binding(get: { m.note("creative", on: day) }, set: { m.setNote("creative", $0, on: day) }))
-            editor("Thoughts", large, Binding(get: { m.thoughts[day] ?? "" }, set: { m.setThoughts($0, on: day) }))
-            HStack(spacing: 10) { field("Calories", "kcal", "calories"); field("Protein", "g", "protein"); field("Spent", "₹", "spent") }
+            editor("Work", small, "work", Binding(get: { m.note("work", on: day) }, set: { m.setNote("work", $0, on: day) }))
+            editor("Content", small, "content", Binding(get: { m.note("content", on: day) }, set: { m.setNote("content", $0, on: day) }))
+            editor("Creative", small, "creative", Binding(get: { m.note("creative", on: day) }, set: { m.setNote("creative", $0, on: day) }))
+            editor("Thoughts", large, nil, Binding(get: { m.thoughts[day] ?? "" }, set: { m.setThoughts($0, on: day) }))
+            VStack(alignment: .leading, spacing: 5) {
+                HStack(spacing: 10) { NumberBox(title: "Calories", unit: "kcal", key: "calories", day: day); NumberBox(title: "Protein", unit: "g", key: "protein", day: day); NumberBox(title: "Spent", unit: "₹", key: "spent", day: day) }
+                DietLine(day: day)
+            }
         }.id(day)   // a new day always gets fresh boxes
     }
-    func title(_ t: String) -> some View { Text(t).font(.caption.weight(.semibold)).foregroundColor(.secondary) }
-    func editor(_ t: String, _ h: CGFloat, _ text: Binding<String>) -> some View {
+    func editor(_ t: String, _ h: CGFloat, _ key: String? = nil, _ text: Binding<String>) -> some View {
         VStack(alignment: .leading, spacing: 4) {
-            title(t)
+            let done = day >= Plan.begins && key.map { m.isWritten($0, on: day) } == true
+            HStack(spacing: 4) { Text(t).foregroundColor(.secondary); if done { Image(systemName: "checkmark").foregroundColor(.accent2).accessibilityLabel("Done") } }.font(.caption.weight(.semibold))
             TextEditor(text: text).font(.body).scrollContentBackground(.hidden).padding(6).frame(height: h)
                 .background(RoundedRectangle(cornerRadius: 7).fill(Color.field))
                 .overlay(RoundedRectangle(cornerRadius: 7).stroke(Color.primary.opacity(0.15)))
                 .accessibilityLabel("\(t) for \(day.long)")
         }
     }
-    func field(_ t: String, _ unit: String, _ key: String) -> some View {
+}
+struct NumberBox: View {
+    @EnvironmentObject var m: Model
+    let title: String, unit: String, key: String, day: Day
+    var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            title("\(t) (\(unit))")
-            TextField("", text: Binding(get: { m.note(key, on: day) }, set: { m.setNote(key, $0, on: day) })).textFieldStyle(.roundedBorder).monospacedDigit().numberKeys().accessibilityLabel("\(t) in \(unit) for \(day.long)")
+            Text("\(title) (\(unit))").font(.caption.weight(.semibold)).foregroundColor(.secondary)
+            TextField("", text: Binding(get: { m.note(key, on: day) }, set: { m.setNote(key, $0, on: day) })).textFieldStyle(.roundedBorder).monospacedDigit().numberKeys().accessibilityLabel("\(title) in \(unit) for \(day.long)")
+        }
+    }
+}
+/// What counts as done for Diet, with a tick once calories and protein are both right.
+struct DietLine: View {
+    @EnvironmentObject var m: Model
+    let day: Day
+    var body: some View {
+        if day >= Plan.begins {
+            HStack(alignment: .firstTextBaseline, spacing: 4) {
+                Text("Diet: ").fontWeight(.semibold) + Text(m.builder.diet(on: day).text)
+                if m.dietDone(on: day) { Image(systemName: "checkmark").fontWeight(.semibold).foregroundColor(.accent2).accessibilityLabel("Done") }
+            }.font(.caption).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true)
         }
     }
 }

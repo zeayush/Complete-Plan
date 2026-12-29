@@ -17,8 +17,9 @@ typealias DayTally = [Habit: Count]
 enum Tally {
     /// What a day counts for. A habit with nothing planned is left out.
     /// - Training waits for you, so it only counts when done and is never a miss. `trained` is how many workouts were ticked that day.
+    /// - `boxes` is Work, Content, Creative and Diet.
     /// - Tasks that wait until ticked, such as the dentist, also count only when ticked.
-    static func day(items: [Item], ticks: Set<String>, trained: Int, due: (String) -> Bool) -> DayTally {
+    static func day(items: [Item], ticks: Set<String>, trained: Int, boxes: Count = Count(), due: (String) -> Bool) -> DayTally {
         var t = DayTally(), sessions = trained
         func add(_ h: Habit, _ done: Bool) { t[h] = (t[h] ?? Count()) + Count(done: done ? 1 : 0, total: 1) }
         if ticks.contains("mma") { sessions += 1 }
@@ -33,6 +34,7 @@ enum Tally {
             default: if !i.isDue || done { add(.other, done) }
             }
         }
+        if boxes.total > 0 { t[.other] = (t[.other] ?? Count()) + boxes }
         return t
     }
     /// The daily habits only. Training has no misses, so it would always look perfect.
