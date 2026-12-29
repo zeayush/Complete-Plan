@@ -40,7 +40,7 @@ The iPhone and Mac can sync directly over the same Wi-Fi. It is off until you tu
 The Mac app needs an Apple silicon Mac with macOS 13 or later, and Apple's Command Line Tools:
 
 ```bash
-./build.sh 2.1
+./build.sh 2.2
 ```
 
 The app is then at `build/Complete Plan.app`.
@@ -59,7 +59,7 @@ With a free Apple account, Apple lets the app open for 7 days at a time. `renew-
 ./test.sh
 ```
 
-This runs 60 checks of the plan and day rules (64 with the run file, see below), and 21 of the storage and sync, including 1,500 random edits across three devices.
+This runs 62 checks of the plan and day rules (66 with the run file, see below), and 21 of the storage and sync, including 1,500 random edits across three devices.
 
 ## The run file
 

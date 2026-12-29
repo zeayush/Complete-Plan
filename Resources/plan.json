@@ -1,5 +1,5 @@
 {
- "source": "Complete_Plan.pdf, 75-week version, 29 December 2026",
+ "source": "Complete_Plan.pdf, 75-week version, 29 December 2026; race weeks 42, 43, 74 and 75 changed to follow the running app",
  "weeks": [
   {
    "week": 1,
@@ -1162,9 +1162,9 @@
    "app_week": "21K W12",
    "workouts": [
     {
-     "label": "D1",
+     "label": "D3",
      "gym": null,
-     "cardio": "D1",
+     "cardio": "D3",
      "weekday": null,
      "long_run": false
     },
@@ -1176,9 +1176,9 @@
      "long_run": false
     },
     {
-     "label": "D3 + Novice 1 A",
+     "label": "D4 + Novice 1 A",
      "gym": "Novice 1 A",
-     "cardio": "D3",
+     "cardio": "D4",
      "weekday": null,
      "long_run": true
     }
@@ -1190,9 +1190,9 @@
    "app_week": "21K W12",
    "workouts": [
     {
-     "label": "D4 + Novice 1 B",
+     "label": "Novice 1 B",
      "gym": "Novice 1 B",
-     "cardio": "D4",
+     "cardio": null,
      "weekday": null,
      "long_run": false
     },
@@ -1204,9 +1204,9 @@
      "long_run": false
     },
     {
-     "label": "D6",
+     "label": "D7",
      "gym": null,
-     "cardio": "D6",
+     "cardio": "D7",
      "weekday": null,
      "long_run": true
     }
@@ -2163,9 +2163,9 @@
    "app_week": "42K W16",
    "workouts": [
     {
-     "label": "D1 + Novice 2 B",
+     "label": "Novice 2 B",
      "gym": "Novice 2 B",
-     "cardio": "D1",
+     "cardio": null,
      "weekday": null,
      "long_run": false
     },
@@ -2191,6 +2191,13 @@
    "app_week": "42K W16",
    "workouts": [
     {
+     "label": "D3",
+     "gym": null,
+     "cardio": "D3",
+     "weekday": null,
+     "long_run": true
+    },
+    {
      "label": "D4",
      "gym": null,
      "cardio": "D4",
@@ -2205,9 +2212,9 @@
      "long_run": false
     },
     {
-     "label": "D6",
+     "label": "D7",
      "gym": null,
-     "cardio": "D6",
+     "cardio": "D7",
      "weekday": null,
      "long_run": true
     },

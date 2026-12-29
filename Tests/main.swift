@@ -21,8 +21,8 @@ func item(_ b: DayBuilder, _ d: Day, _ id: String) -> Item? { b.build(d).first {
 
 // the plan
 let per = plan.weeks.map(\.workouts.count), sum = { (r: ClosedRange<Int>) in per[(r.lowerBound - 1)...(r.upperBound - 1)].reduce(0, +) }
-let blocks: [Int] = [sum(1...1), sum(2...9), sum(10...19), sum(20...47), sum(48...75)], wanted: [Int] = [4, 24, 30, 86, 98]
-check("75 weeks numbered in order, 242 workouts in blocks of 4, 24, 30, 86, 98", plan.weeks.map(\.week) == Array(1...75) && blocks == wanted && plan.totalWorkouts == 242)
+let blocks: [Int] = [sum(1...1), sum(2...9), sum(10...19), sum(20...47), sum(48...75)], wanted: [Int] = [4, 24, 30, 86, 99]
+check("75 weeks numbered in order, 243 workouts in blocks of 4, 24, 30, 86, 99", plan.weeks.map(\.week) == Array(1...75) && blocks == wanted && plan.totalWorkouts == 243)
 check("Every workout opens to exercises or a run, and only gym + cardio has the cooldown", plan.weeks.allSatisfy { $0.workouts.allSatisfy { x in (x.gym.map { plan.sessions[$0] != nil } ?? (x.cardio != nil)) && x.cooldown == (x.gym != nil && x.cardio != nil) } })
 check("Gym tab: every week is in one stage, and each stage lists exactly the sessions its weeks use", Plan.stages.flatMap { Array($0.weeks) } == Array(1...75) && Plan.stages.allSatisfy { s in Set(s.weeks.flatMap { plan.weeks[$0 - 1].workouts.compactMap(\.gym) }) == Set(s.sessions) } && Set(Plan.stages.flatMap(\.sessions)) == Set(plan.sessions.keys))
 check("Novice 0 has 3 push, 3 pull and 4 tips; week 1 has treadmill settings", plan.sessions["Novice 0"]?.push?.count == 3 && plan.sessions["Novice 0"]?.pull?.count == 3 && plan.sessions["Novice 0"]?.howTo?.count == 4 && plan.treadmill.incline == "3–5%")
@@ -54,7 +54,7 @@ for w in plan.weeks where w.week >= 30 { for i in w.workouts.indices { s.workout
 check("After a jump, what was skipped still comes back at the end", work(s, today.adding(days: 2)) == ["1.0"])
 s = DayBuilder(plan: plan); var day = today, order: [String] = []
 while let x = s.next(on: day) { s.workoutDone[key(x)] = day; order.append(key(x)); day = day.adding(days: order.count % 4 + 1) }
-check("One a day, with gaps, walks all 242 in order", order == s.slots.map(DayBuilder.id) && order.count == 242)
+check("One a day, with gaps, walks all 243 in order", order == s.slots.map(DayBuilder.id) && order.count == 243)
 check("After the last one: all done, and care and meals carry on", s.header(day) == "All workouts done" && titles(s, day).starts(with: base + ["MMA"]) && s.tomorrowsMenu(on: day) != nil)
 check("Weeks 2–19 suggest Mon/Wed/Fri; week 1 and week 20 on never do", item(w3, mon3.adding(days: 1), "gym.3.0")?.note == "Suggested Wed" && item(w3, mon3.adding(days: 5), "gym.3.0")?.note == "Suggested Mon" && item(w3, mon3, "gym.3.0")?.note == nil && (0..<7).allSatisfy { n in let (b, d) = reach(20); return item(b, d.adding(days: n), "gym.20.0")?.note == nil })
 // MMA
@@ -67,7 +67,7 @@ func also(_ b: DayBuilder, _ d: Day) -> String { b.tomorrowsMenu(on: d)!.also }
 let (w47, e47) = reach(47), (w48, e48) = reach(48), (w20, e20) = reach(20), (w19, e19) = reach(19)
 check("Daily extras start in week 48, not 47", !also(w47, e47).contains("more glass") && also(w48, e48).contains("1 more glass of milk and 1 more extra"))
 check("Long run extras start with the 21K app", { var b = w20; for i in 0...1 { b.workoutDone["20.\(i)"] = e20 }; return also(b, e20).contains("2 extras") }() && !plan.weeks.prefix(19).contains { $0.workouts.contains(where: \.longRun) })
-check("Long runs: the last run of each 21K week, and D2, D4, D6 in 42K", plan.weeks.allSatisfy { w in w.appWeek.hasPrefix("21K") ? w.workouts.lastIndex { $0.cardio != nil } == w.workouts.firstIndex(where: \.longRun) : w.workouts.filter(\.longRun).allSatisfy { ["D2", "D4", "D6"].contains($0.label) } })
+check("Long runs: the last run of each 21K week, and every run without gym in 42K", plan.weeks.allSatisfy { w in w.appWeek.hasPrefix("21K") ? w.workouts.lastIndex { $0.cardio != nil } == w.workouts.firstIndex(where: \.longRun) : w.workouts.allSatisfy { $0.longRun == (w.appWeek.hasPrefix("42K") && $0.cardio != nil && $0.gym == nil) } })
 let sunday = { (w: Int) -> [String] in let (b, d) = reach(w); return titles(b, d.adding(days: 6)) }
 check("Chest trim: hidden before week 44, then Sundays only", !sunday(43).contains("Trim chest, stomach, armpits") && sunday(44).contains("Trim chest, stomach, armpits") && !titles(reach(44).0, reach(44).1).contains("Trim chest, stomach, armpits") && !w3.build(Day(2028, 1, 2)).map(\.title).contains("Trim chest, stomach, armpits"))
 check("Meals follow the real date, whatever the plan week", (0..<7).allSatisfy { n in let d = mon3.adding(days: n); return w3.tomorrowsMenu(on: d)!.snack == plan.diet.menu[d.adding(days: 1).weekday]!.snack && w48.tomorrowsMenu(on: d)!.dinner == w3.tomorrowsMenu(on: d)!.dinner })
@@ -133,6 +133,10 @@ check("Summary: cards wait for three days and stay quiet when nothing is slippin
 let dir = URL(fileURLWithPath: a[3]).appendingPathComponent("store-\(getpid())")
 do { let s = try Store(directory: dir)
     try s.run("INSERT INTO log VALUES(?,?,?)", ["2026-12-28", "work", "It's “fine” 👍\nनमस्ते"]); try s.run("INSERT INTO ticks VALUES(?,?)", ["2026-12-28", "sleep"]) }
+let names = { (w: Int) in plan.weeks[w - 1].workouts.map(\.label) }
+check("21K W12 is laid out like 21K W1, with the app's three runs", names(42) == ["D3", "Intermediate 1", "D4 + Novice 1 A"] && names(43) == ["Novice 1 B", "Intermediate 2", "D7"] && names(20) == ["D1", "Intermediate 1", "D3 + Novice 1 A"] && names(21) == ["Novice 1 B", "Intermediate 2", "D6"])
+check("42K W16: the extra run is in the second week, and the race is D7", names(74) == ["Novice 2 B", "Advanced 1", "D2"] && names(75) == ["D3", "D4", "Advanced 2", "D7", "Novice 2 A"])
+
 // the runs, when the file from the running apps is there
 let runsFile = URL(fileURLWithPath: a[1]).deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Shared/runs.json")
 if FileManager.default.fileExists(atPath: runsFile.path) {
@@ -141,7 +145,7 @@ if FileManager.default.fileExists(atPath: runsFile.path) {
     check("Runs: 14 weeks of 10K, 12 of 21K, 16 of 42K, 152 runs", ["10K": 14, "21K": 12, "42K": 16].allSatisfy { k, n in (1...16).filter { q.runs["\(k) W\($0)"] != nil }.count == n } && all.count == 152)
     let missing = plan.weeks.dropFirst().flatMap { w in w.workouts.compactMap(\.cardio).filter { q.run(w.appWeek, $0) == nil }.map { "\(w.appWeek) \($0)" } }
     check("Every run in the plan opens to its steps", missing.isEmpty, "\(missing)")
-    check("Only the race weeks have days without a run, and their race is on D7", q.runs.filter { $0.value.contains { $0.steps.isEmpty } }.keys.sorted() == ["21K W12", "42K W16"] && q.run("21K W12", "D7")?.minutes == 145 && q.run("42K W16", "D7")?.minutes == 260 && q.run("21K W12", "D6")?.instead != nil)
+    check("Every listed day has a run, and only the races have a note", q.runs.values.joined().allSatisfy { !$0.steps.isEmpty } && q.runs.values.joined().filter { $0.note != nil }.count == 2 && q.run("21K W12", "D7")?.note == "Half marathon" && q.run("42K W16", "D7")?.note == "Marathon")
     check("Runs read and add up as in the running app", q.run("10K W1", "D1")?.line == "6 × (1 min run + 1.5 min walk)" && q.run("10K W1", "D1")?.minutes == 25 && q.run("21K W10", "D4")?.minutes == 49.5 && q.run("42K W15", "D2")?.minutes == 72 && q.run("42K W11", "D2")?.minutes == 130)
 } else { print("SKIPPED the 4 checks of the runs: Shared/runs.json is not here") }
 

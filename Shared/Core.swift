@@ -83,7 +83,7 @@ struct Plan: Decodable {
     struct Run: Decodable {
         struct Part: Decodable { let min: Double, kind: String }
         struct Step: Decodable { let times: Int, parts: [Part] }
-        let day: String, steps: [Step], instead: String?
+        let day: String, steps: [Step], note: String?
         var minutes: Double { 10 + steps.reduce(0) { $0 + Double($1.times) * $1.parts.reduce(0) { $0 + $1.min } } }
         static func text(_ n: Double) -> String { n == n.rounded() ? "\(Int(n))" : "\(n)" }
         /// "20 min run, 6 × (3 min faster run + 2 min run), 20 min run"

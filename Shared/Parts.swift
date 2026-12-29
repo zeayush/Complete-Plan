@@ -263,17 +263,16 @@ struct RunView: View {
     let title: String, run: Plan.Run
     var body: some View {
         VStack(alignment: .leading, spacing: 5) {
-            HStack(alignment: .firstTextBaseline) { Text(title); Spacer(); if !run.steps.isEmpty { Text("\(Plan.Run.text(run.minutes)) min").monospacedDigit() } }.font(.headline)
-            if let t = run.instead { Text(t).fixedSize(horizontal: false, vertical: true) } else {
-                row("Warm up", "5 min")
-                ForEach(run.steps.indices, id: \.self) { i in
-                    let s = run.steps[i]
-                    if s.times == 1, let p = s.parts.first { row(p.kind.prefix(1).uppercased() + p.kind.dropFirst(), "\(Plan.Run.text(p.min)) min") } else {
-                        row(s.parts.map { "\(Plan.Run.text($0.min)) min \($0.kind)" }.joined(separator: " + "), "\(s.times) times")
-                    }
+            HStack(alignment: .firstTextBaseline) { Text(title); Spacer(); Text("\(Plan.Run.text(run.minutes)) min").monospacedDigit() }.font(.headline)
+            if let n = run.note { Text(n).foregroundColor(.secondary) }
+            row("Warm up", "5 min")
+            ForEach(run.steps.indices, id: \.self) { i in
+                let s = run.steps[i]
+                if s.times == 1, let p = s.parts.first { row(p.kind.prefix(1).uppercased() + p.kind.dropFirst(), "\(Plan.Run.text(p.min)) min") } else {
+                    row(s.parts.map { "\(Plan.Run.text($0.min)) min \($0.kind)" }.joined(separator: " + "), "\(s.times) times")
                 }
-                row("Cool down", "5 min")
             }
+            row("Cool down", "5 min")
         }
     }
     @ViewBuilder func row(_ a: String, _ b: String) -> some View { HStack(alignment: .firstTextBaseline) { Text(a); Spacer(); Text(b).fontWeight(.semibold).monospacedDigit() }; Divider() }
@@ -319,8 +318,6 @@ struct WorkoutDetail: View {
                     if w.stage == 1 { TreadmillView() } else if let c = x.cardio {
                         if let r = m.plan.run(w.appWeek, c) {
                             RunView(title: "Run · \(w.appWeek) \(c)", run: r)
-                            // The race weeks: this day is a rest day in the running app and the race is the day after.
-                            if r.steps.isEmpty, c == "D6", let race = m.plan.run(w.appWeek, "D7") { RunView(title: "\(w.appWeek) D7", run: race) }
                         } else {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text("Run").font(.headline); Text("\(w.appWeek) · \(c)")

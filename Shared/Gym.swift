@@ -88,9 +88,9 @@ private struct RunWeek: View {
             ForEach(runs, id: \.day) { r in
                 HStack(alignment: .firstTextBaseline, spacing: 10) {
                     Text(r.day).foregroundColor(.secondary).monospacedDigit().frame(width: 28, alignment: .leading)
-                    Text(r.instead ?? r.line.replacingOccurrences(of: " min ", with: "\u{a0}min\u{a0}").replacingOccurrences(of: " × ", with: "\u{a0}×\u{a0}"))   // lines never break inside "3 min run".fixedSize(horizontal: false, vertical: true)
+                    Text((r.line + (r.note.map { " · " + $0 } ?? "")).replacingOccurrences(of: " min ", with: "\u{a0}min\u{a0}").replacingOccurrences(of: " × ", with: "\u{a0}×\u{a0}")).fixedSize(horizontal: false, vertical: true)   // lines never break inside "3 min run"
                     Spacer(minLength: 0)
-                    if !r.steps.isEmpty { Text("\(Plan.Run.text(r.minutes)) min").fontWeight(.semibold).monospacedDigit().fixedSize() }
+                    Text("\(Plan.Run.text(r.minutes)) min").fontWeight(.semibold).monospacedDigit().fixedSize()
                 }.accessibilityElement(children: .combine)
             }
         }.padding(.vertical, 10).padding(.horizontal, 8).background(RoundedRectangle(cornerRadius: 6).fill(current ? Color.accent2.opacity(0.14) : .clear))
