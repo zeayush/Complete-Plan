@@ -1,0 +1,3268 @@
+{
+ "source": "Complete_Plan.pdf, 75-week version, 29 December 2026",
+ "weeks": [
+  {
+   "week": 1,
+   "stage": 1,
+   "app_week": "Treadmill",
+   "workouts": [
+    {
+     "label": "Treadmill walk 1 + Novice 0",
+     "gym": "Novice 0",
+     "cardio": "Treadmill walk",
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "Treadmill walk 2 + Novice 0",
+     "gym": "Novice 0",
+     "cardio": "Treadmill walk",
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "Treadmill walk 3 + Novice 0",
+     "gym": "Novice 0",
+     "cardio": "Treadmill walk",
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "Treadmill walk 4 + Novice 0",
+     "gym": "Novice 0",
+     "cardio": "Treadmill walk",
+     "weekday": null,
+     "long_run": false
+    }
+   ]
+  },
+  {
+   "week": 2,
+   "stage": 2,
+   "app_week": "10K W1",
+   "workouts": [
+    {
+     "label": "D1 + Novice 0",
+     "gym": "Novice 0",
+     "cardio": "D1",
+     "weekday": "Mon",
+     "long_run": false
+    },
+    {
+     "label": "D1 + Novice 0",
+     "gym": "Novice 0",
+     "cardio": "D1",
+     "weekday": "Wed",
+     "long_run": false
+    },
+    {
+     "label": "D2 + Novice 0",
+     "gym": "Novice 0",
+     "cardio": "D2",
+     "weekday": "Fri",
+     "long_run": false
+    }
+   ]
+  },
+  {
+   "week": 3,
+   "stage": 2,
+   "app_week": "10K W1",
+   "workouts": [
+    {
+     "label": "D2 + Novice 0",
+     "gym": "Novice 0",
+     "cardio": "D2",
+     "weekday": "Mon",
+     "long_run": false
+    },
+    {
+     "label": "D3 + Novice 0",
+     "gym": "Novice 0",
+     "cardio": "D3",
+     "weekday": "Wed",
+     "long_run": false
+    },
+    {
+     "label": "D3 + Novice 0",
+     "gym": "Novice 0",
+     "cardio": "D3",
+     "weekday": "Fri",
+     "long_run": false
+    }
+   ]
+  },
+  {
+   "week": 4,
+   "stage": 2,
+   "app_week": "10K W2",
+   "workouts": [
+    {
+     "label": "D1 + Novice 0",
+     "gym": "Novice 0",
+     "cardio": "D1",
+     "weekday": "Mon",
+     "long_run": false
+    },
+    {
+     "label": "D1 + Novice 0",
+     "gym": "Novice 0",
+     "cardio": "D1",
+     "weekday": "Wed",
+     "long_run": false
+    },
+    {
+     "label": "D2 + Novice 0",
+     "gym": "Novice 0",
+     "cardio": "D2",
+     "weekday": "Fri",
+     "long_run": false
+    }
+   ]
+  },
+  {
+   "week": 5,
+   "stage": 2,
+   "app_week": "10K W2",
+   "workouts": [
+    {
+     "label": "D2 + Novice 0",
+     "gym": "Novice 0",
+     "cardio": "D2",
+     "weekday": "Mon",
+     "long_run": false
+    },
+    {
+     "label": "D3 + Novice 0",
+     "gym": "Novice 0",
+     "cardio": "D3",
+     "weekday": "Wed",
+     "long_run": false
+    },
+    {
+     "label": "D3 + Novice 0",
+     "gym": "Novice 0",
+     "cardio": "D3",
+     "weekday": "Fri",
+     "long_run": false
+    }
+   ]
+  },
+  {
+   "week": 6,
+   "stage": 2,
+   "app_week": "10K W3",
+   "workouts": [
+    {
+     "label": "D1 + Novice 0",
+     "gym": "Novice 0",
+     "cardio": "D1",
+     "weekday": "Mon",
+     "long_run": false
+    },
+    {
+     "label": "D1 + Novice 0",
+     "gym": "Novice 0",
+     "cardio": "D1",
+     "weekday": "Wed",
+     "long_run": false
+    },
+    {
+     "label": "D2 + Novice 0",
+     "gym": "Novice 0",
+     "cardio": "D2",
+     "weekday": "Fri",
+     "long_run": false
+    }
+   ]
+  },
+  {
+   "week": 7,
+   "stage": 2,
+   "app_week": "10K W3",
+   "workouts": [
+    {
+     "label": "D2 + Novice 0",
+     "gym": "Novice 0",
+     "cardio": "D2",
+     "weekday": "Mon",
+     "long_run": false
+    },
+    {
+     "label": "D3 + Novice 0",
+     "gym": "Novice 0",
+     "cardio": "D3",
+     "weekday": "Wed",
+     "long_run": false
+    },
+    {
+     "label": "D3 + Novice 0",
+     "gym": "Novice 0",
+     "cardio": "D3",
+     "weekday": "Fri",
+     "long_run": false
+    }
+   ]
+  },
+  {
+   "week": 8,
+   "stage": 2,
+   "app_week": "10K W4",
+   "workouts": [
+    {
+     "label": "D1 + Novice 0",
+     "gym": "Novice 0",
+     "cardio": "D1",
+     "weekday": "Mon",
+     "long_run": false
+    },
+    {
+     "label": "D1 + Novice 0",
+     "gym": "Novice 0",
+     "cardio": "D1",
+     "weekday": "Wed",
+     "long_run": false
+    },
+    {
+     "label": "D2 + Novice 0",
+     "gym": "Novice 0",
+     "cardio": "D2",
+     "weekday": "Fri",
+     "long_run": false
+    }
+   ]
+  },
+  {
+   "week": 9,
+   "stage": 2,
+   "app_week": "10K W4",
+   "workouts": [
+    {
+     "label": "D2 + Novice 0",
+     "gym": "Novice 0",
+     "cardio": "D2",
+     "weekday": "Mon",
+     "long_run": false
+    },
+    {
+     "label": "D3 + Novice 0",
+     "gym": "Novice 0",
+     "cardio": "D3",
+     "weekday": "Wed",
+     "long_run": false
+    },
+    {
+     "label": "D3 + Novice 0",
+     "gym": "Novice 0",
+     "cardio": "D3",
+     "weekday": "Fri",
+     "long_run": false
+    }
+   ]
+  },
+  {
+   "week": 10,
+   "stage": 3,
+   "app_week": "10K W5",
+   "workouts": [
+    {
+     "label": "D1 + Beginner 1",
+     "gym": "Beginner 1",
+     "cardio": "D1",
+     "weekday": "Mon",
+     "long_run": false
+    },
+    {
+     "label": "D2 + Beginner 2",
+     "gym": "Beginner 2",
+     "cardio": "D2",
+     "weekday": "Wed",
+     "long_run": false
+    },
+    {
+     "label": "D3 + Beginner 3",
+     "gym": "Beginner 3",
+     "cardio": "D3",
+     "weekday": "Fri",
+     "long_run": false
+    }
+   ]
+  },
+  {
+   "week": 11,
+   "stage": 3,
+   "app_week": "10K W6",
+   "workouts": [
+    {
+     "label": "D1 + Beginner 1",
+     "gym": "Beginner 1",
+     "cardio": "D1",
+     "weekday": "Mon",
+     "long_run": false
+    },
+    {
+     "label": "D2 + Beginner 2",
+     "gym": "Beginner 2",
+     "cardio": "D2",
+     "weekday": "Wed",
+     "long_run": false
+    },
+    {
+     "label": "D3 + Beginner 3",
+     "gym": "Beginner 3",
+     "cardio": "D3",
+     "weekday": "Fri",
+     "long_run": false
+    }
+   ]
+  },
+  {
+   "week": 12,
+   "stage": 3,
+   "app_week": "10K W7",
+   "workouts": [
+    {
+     "label": "D1 + Beginner 1",
+     "gym": "Beginner 1",
+     "cardio": "D1",
+     "weekday": "Mon",
+     "long_run": false
+    },
+    {
+     "label": "D2 + Beginner 2",
+     "gym": "Beginner 2",
+     "cardio": "D2",
+     "weekday": "Wed",
+     "long_run": false
+    },
+    {
+     "label": "D3 + Beginner 3",
+     "gym": "Beginner 3",
+     "cardio": "D3",
+     "weekday": "Fri",
+     "long_run": false
+    }
+   ]
+  },
+  {
+   "week": 13,
+   "stage": 3,
+   "app_week": "10K W8",
+   "workouts": [
+    {
+     "label": "D1 + Beginner 1",
+     "gym": "Beginner 1",
+     "cardio": "D1",
+     "weekday": "Mon",
+     "long_run": false
+    },
+    {
+     "label": "D2 + Beginner 2",
+     "gym": "Beginner 2",
+     "cardio": "D2",
+     "weekday": "Wed",
+     "long_run": false
+    },
+    {
+     "label": "D3 + Beginner 3",
+     "gym": "Beginner 3",
+     "cardio": "D3",
+     "weekday": "Fri",
+     "long_run": false
+    }
+   ]
+  },
+  {
+   "week": 14,
+   "stage": 3,
+   "app_week": "10K W9",
+   "workouts": [
+    {
+     "label": "D1 + Beginner 1",
+     "gym": "Beginner 1",
+     "cardio": "D1",
+     "weekday": "Mon",
+     "long_run": false
+    },
+    {
+     "label": "D2 + Beginner 2",
+     "gym": "Beginner 2",
+     "cardio": "D2",
+     "weekday": "Wed",
+     "long_run": false
+    },
+    {
+     "label": "D3 + Beginner 3",
+     "gym": "Beginner 3",
+     "cardio": "D3",
+     "weekday": "Fri",
+     "long_run": false
+    }
+   ]
+  },
+  {
+   "week": 15,
+   "stage": 3,
+   "app_week": "10K W10",
+   "workouts": [
+    {
+     "label": "D1 + Beginner 1",
+     "gym": "Beginner 1",
+     "cardio": "D1",
+     "weekday": "Mon",
+     "long_run": false
+    },
+    {
+     "label": "D2 + Beginner 2",
+     "gym": "Beginner 2",
+     "cardio": "D2",
+     "weekday": "Wed",
+     "long_run": false
+    },
+    {
+     "label": "D3 + Beginner 3",
+     "gym": "Beginner 3",
+     "cardio": "D3",
+     "weekday": "Fri",
+     "long_run": false
+    }
+   ]
+  },
+  {
+   "week": 16,
+   "stage": 3,
+   "app_week": "10K W11",
+   "workouts": [
+    {
+     "label": "D1 + Beginner 1",
+     "gym": "Beginner 1",
+     "cardio": "D1",
+     "weekday": "Mon",
+     "long_run": false
+    },
+    {
+     "label": "D2 + Beginner 2",
+     "gym": "Beginner 2",
+     "cardio": "D2",
+     "weekday": "Wed",
+     "long_run": false
+    },
+    {
+     "label": "D3 + Beginner 3",
+     "gym": "Beginner 3",
+     "cardio": "D3",
+     "weekday": "Fri",
+     "long_run": false
+    }
+   ]
+  },
+  {
+   "week": 17,
+   "stage": 3,
+   "app_week": "10K W12",
+   "workouts": [
+    {
+     "label": "D1 + Beginner 1",
+     "gym": "Beginner 1",
+     "cardio": "D1",
+     "weekday": "Mon",
+     "long_run": false
+    },
+    {
+     "label": "D2 + Beginner 2",
+     "gym": "Beginner 2",
+     "cardio": "D2",
+     "weekday": "Wed",
+     "long_run": false
+    },
+    {
+     "label": "D3 + Beginner 3",
+     "gym": "Beginner 3",
+     "cardio": "D3",
+     "weekday": "Fri",
+     "long_run": false
+    }
+   ]
+  },
+  {
+   "week": 18,
+   "stage": 3,
+   "app_week": "10K W13",
+   "workouts": [
+    {
+     "label": "D1 + Beginner 1",
+     "gym": "Beginner 1",
+     "cardio": "D1",
+     "weekday": "Mon",
+     "long_run": false
+    },
+    {
+     "label": "D2 + Beginner 2",
+     "gym": "Beginner 2",
+     "cardio": "D2",
+     "weekday": "Wed",
+     "long_run": false
+    },
+    {
+     "label": "D3 + Beginner 3",
+     "gym": "Beginner 3",
+     "cardio": "D3",
+     "weekday": "Fri",
+     "long_run": false
+    }
+   ]
+  },
+  {
+   "week": 19,
+   "stage": 3,
+   "app_week": "10K W14",
+   "workouts": [
+    {
+     "label": "D1 + Beginner 1",
+     "gym": "Beginner 1",
+     "cardio": "D1",
+     "weekday": "Mon",
+     "long_run": false
+    },
+    {
+     "label": "D2 + Beginner 2",
+     "gym": "Beginner 2",
+     "cardio": "D2",
+     "weekday": "Wed",
+     "long_run": false
+    },
+    {
+     "label": "D3 + Beginner 3",
+     "gym": "Beginner 3",
+     "cardio": "D3",
+     "weekday": "Fri",
+     "long_run": false
+    }
+   ]
+  },
+  {
+   "week": 20,
+   "stage": 4,
+   "app_week": "21K W1",
+   "workouts": [
+    {
+     "label": "D1",
+     "gym": null,
+     "cardio": "D1",
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "Intermediate 1",
+     "gym": "Intermediate 1",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D3 + Novice 1 A",
+     "gym": "Novice 1 A",
+     "cardio": "D3",
+     "weekday": null,
+     "long_run": true
+    }
+   ]
+  },
+  {
+   "week": 21,
+   "stage": 4,
+   "app_week": "21K W1",
+   "workouts": [
+    {
+     "label": "Novice 1 B",
+     "gym": "Novice 1 B",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "Intermediate 2",
+     "gym": "Intermediate 2",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D6",
+     "gym": null,
+     "cardio": "D6",
+     "weekday": null,
+     "long_run": true
+    }
+   ]
+  },
+  {
+   "week": 22,
+   "stage": 4,
+   "app_week": "21K W2",
+   "workouts": [
+    {
+     "label": "D1",
+     "gym": null,
+     "cardio": "D1",
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "Intermediate 1",
+     "gym": "Intermediate 1",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D3 + Novice 1 A",
+     "gym": "Novice 1 A",
+     "cardio": "D3",
+     "weekday": null,
+     "long_run": true
+    }
+   ]
+  },
+  {
+   "week": 23,
+   "stage": 4,
+   "app_week": "21K W2",
+   "workouts": [
+    {
+     "label": "D4 + Novice 1 B",
+     "gym": "Novice 1 B",
+     "cardio": "D4",
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "Intermediate 2",
+     "gym": "Intermediate 2",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D6",
+     "gym": null,
+     "cardio": "D6",
+     "weekday": null,
+     "long_run": true
+    }
+   ]
+  },
+  {
+   "week": 24,
+   "stage": 4,
+   "app_week": "21K W3",
+   "workouts": [
+    {
+     "label": "D1",
+     "gym": null,
+     "cardio": "D1",
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "Intermediate 1",
+     "gym": "Intermediate 1",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D3 + Novice 1 A",
+     "gym": "Novice 1 A",
+     "cardio": "D3",
+     "weekday": null,
+     "long_run": true
+    }
+   ]
+  },
+  {
+   "week": 25,
+   "stage": 4,
+   "app_week": "21K W3",
+   "workouts": [
+    {
+     "label": "D4 + Novice 1 B",
+     "gym": "Novice 1 B",
+     "cardio": "D4",
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "Intermediate 2",
+     "gym": "Intermediate 2",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D6",
+     "gym": null,
+     "cardio": "D6",
+     "weekday": null,
+     "long_run": true
+    }
+   ]
+  },
+  {
+   "week": 26,
+   "stage": 4,
+   "app_week": "21K W4",
+   "workouts": [
+    {
+     "label": "D1",
+     "gym": null,
+     "cardio": "D1",
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "Intermediate 1",
+     "gym": "Intermediate 1",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D3 + Novice 1 A",
+     "gym": "Novice 1 A",
+     "cardio": "D3",
+     "weekday": null,
+     "long_run": true
+    }
+   ]
+  },
+  {
+   "week": 27,
+   "stage": 4,
+   "app_week": "21K W4",
+   "workouts": [
+    {
+     "label": "D4 + Novice 1 B",
+     "gym": "Novice 1 B",
+     "cardio": "D4",
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "Intermediate 2",
+     "gym": "Intermediate 2",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D6",
+     "gym": null,
+     "cardio": "D6",
+     "weekday": null,
+     "long_run": true
+    }
+   ]
+  },
+  {
+   "week": 28,
+   "stage": 4,
+   "app_week": "21K W5",
+   "workouts": [
+    {
+     "label": "D1",
+     "gym": null,
+     "cardio": "D1",
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "Intermediate 1",
+     "gym": "Intermediate 1",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D3 + Novice 1 A",
+     "gym": "Novice 1 A",
+     "cardio": "D3",
+     "weekday": null,
+     "long_run": true
+    }
+   ]
+  },
+  {
+   "week": 29,
+   "stage": 4,
+   "app_week": "21K W5",
+   "workouts": [
+    {
+     "label": "D4 + Novice 1 B",
+     "gym": "Novice 1 B",
+     "cardio": "D4",
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "Intermediate 2",
+     "gym": "Intermediate 2",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D6",
+     "gym": null,
+     "cardio": "D6",
+     "weekday": null,
+     "long_run": true
+    }
+   ]
+  },
+  {
+   "week": 30,
+   "stage": 4,
+   "app_week": "21K W6",
+   "workouts": [
+    {
+     "label": "D1",
+     "gym": null,
+     "cardio": "D1",
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "Intermediate 1",
+     "gym": "Intermediate 1",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D3 + Novice 1 A",
+     "gym": "Novice 1 A",
+     "cardio": "D3",
+     "weekday": null,
+     "long_run": true
+    }
+   ]
+  },
+  {
+   "week": 31,
+   "stage": 4,
+   "app_week": "21K W6",
+   "workouts": [
+    {
+     "label": "D4 + Novice 1 B",
+     "gym": "Novice 1 B",
+     "cardio": "D4",
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "Intermediate 2",
+     "gym": "Intermediate 2",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D6",
+     "gym": null,
+     "cardio": "D6",
+     "weekday": null,
+     "long_run": true
+    }
+   ]
+  },
+  {
+   "week": 32,
+   "stage": 4,
+   "app_week": "21K W7",
+   "workouts": [
+    {
+     "label": "D1",
+     "gym": null,
+     "cardio": "D1",
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "Intermediate 1",
+     "gym": "Intermediate 1",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D3 + Novice 1 A",
+     "gym": "Novice 1 A",
+     "cardio": "D3",
+     "weekday": null,
+     "long_run": true
+    }
+   ]
+  },
+  {
+   "week": 33,
+   "stage": 4,
+   "app_week": "21K W7",
+   "workouts": [
+    {
+     "label": "D4 + Novice 1 B",
+     "gym": "Novice 1 B",
+     "cardio": "D4",
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "Intermediate 2",
+     "gym": "Intermediate 2",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D6",
+     "gym": null,
+     "cardio": "D6",
+     "weekday": null,
+     "long_run": true
+    }
+   ]
+  },
+  {
+   "week": 34,
+   "stage": 4,
+   "app_week": "21K W8",
+   "workouts": [
+    {
+     "label": "D1",
+     "gym": null,
+     "cardio": "D1",
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "Intermediate 1",
+     "gym": "Intermediate 1",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D3 + Novice 1 A",
+     "gym": "Novice 1 A",
+     "cardio": "D3",
+     "weekday": null,
+     "long_run": true
+    }
+   ]
+  },
+  {
+   "week": 35,
+   "stage": 4,
+   "app_week": "21K W8",
+   "workouts": [
+    {
+     "label": "D4 + Novice 1 B",
+     "gym": "Novice 1 B",
+     "cardio": "D4",
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "Intermediate 2",
+     "gym": "Intermediate 2",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D6",
+     "gym": null,
+     "cardio": "D6",
+     "weekday": null,
+     "long_run": true
+    }
+   ]
+  },
+  {
+   "week": 36,
+   "stage": 4,
+   "app_week": "21K W9",
+   "workouts": [
+    {
+     "label": "D1",
+     "gym": null,
+     "cardio": "D1",
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "Intermediate 1",
+     "gym": "Intermediate 1",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D3 + Novice 1 A",
+     "gym": "Novice 1 A",
+     "cardio": "D3",
+     "weekday": null,
+     "long_run": true
+    }
+   ]
+  },
+  {
+   "week": 37,
+   "stage": 4,
+   "app_week": "21K W9",
+   "workouts": [
+    {
+     "label": "D4 + Novice 1 B",
+     "gym": "Novice 1 B",
+     "cardio": "D4",
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "Intermediate 2",
+     "gym": "Intermediate 2",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D6",
+     "gym": null,
+     "cardio": "D6",
+     "weekday": null,
+     "long_run": true
+    }
+   ]
+  },
+  {
+   "week": 38,
+   "stage": 4,
+   "app_week": "21K W10",
+   "workouts": [
+    {
+     "label": "D1",
+     "gym": null,
+     "cardio": "D1",
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "Intermediate 1",
+     "gym": "Intermediate 1",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D3 + Novice 1 A",
+     "gym": "Novice 1 A",
+     "cardio": "D3",
+     "weekday": null,
+     "long_run": true
+    }
+   ]
+  },
+  {
+   "week": 39,
+   "stage": 4,
+   "app_week": "21K W10",
+   "workouts": [
+    {
+     "label": "D4 + Novice 1 B",
+     "gym": "Novice 1 B",
+     "cardio": "D4",
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "Intermediate 2",
+     "gym": "Intermediate 2",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D6",
+     "gym": null,
+     "cardio": "D6",
+     "weekday": null,
+     "long_run": true
+    }
+   ]
+  },
+  {
+   "week": 40,
+   "stage": 4,
+   "app_week": "21K W11",
+   "workouts": [
+    {
+     "label": "D1",
+     "gym": null,
+     "cardio": "D1",
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "Intermediate 1",
+     "gym": "Intermediate 1",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D3 + Novice 1 A",
+     "gym": "Novice 1 A",
+     "cardio": "D3",
+     "weekday": null,
+     "long_run": true
+    }
+   ]
+  },
+  {
+   "week": 41,
+   "stage": 4,
+   "app_week": "21K W11",
+   "workouts": [
+    {
+     "label": "D4 + Novice 1 B",
+     "gym": "Novice 1 B",
+     "cardio": "D4",
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "Intermediate 2",
+     "gym": "Intermediate 2",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D6",
+     "gym": null,
+     "cardio": "D6",
+     "weekday": null,
+     "long_run": true
+    }
+   ]
+  },
+  {
+   "week": 42,
+   "stage": 4,
+   "app_week": "21K W12",
+   "workouts": [
+    {
+     "label": "D1",
+     "gym": null,
+     "cardio": "D1",
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "Intermediate 1",
+     "gym": "Intermediate 1",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D3 + Novice 1 A",
+     "gym": "Novice 1 A",
+     "cardio": "D3",
+     "weekday": null,
+     "long_run": true
+    }
+   ]
+  },
+  {
+   "week": 43,
+   "stage": 4,
+   "app_week": "21K W12",
+   "workouts": [
+    {
+     "label": "D4 + Novice 1 B",
+     "gym": "Novice 1 B",
+     "cardio": "D4",
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "Intermediate 2",
+     "gym": "Intermediate 2",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D6",
+     "gym": null,
+     "cardio": "D6",
+     "weekday": null,
+     "long_run": true
+    }
+   ]
+  },
+  {
+   "week": 44,
+   "stage": 4,
+   "app_week": "42K W1",
+   "workouts": [
+    {
+     "label": "D1 + Novice 1 B",
+     "gym": "Novice 1 B",
+     "cardio": "D1",
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "Intermediate 1",
+     "gym": "Intermediate 1",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D2",
+     "gym": null,
+     "cardio": "D2",
+     "weekday": null,
+     "long_run": true
+    }
+   ]
+  },
+  {
+   "week": 45,
+   "stage": 4,
+   "app_week": "42K W1",
+   "workouts": [
+    {
+     "label": "D4",
+     "gym": null,
+     "cardio": "D4",
+     "weekday": null,
+     "long_run": true
+    },
+    {
+     "label": "Intermediate 2",
+     "gym": "Intermediate 2",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D6",
+     "gym": null,
+     "cardio": "D6",
+     "weekday": null,
+     "long_run": true
+    },
+    {
+     "label": "Novice 1 A",
+     "gym": "Novice 1 A",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    }
+   ]
+  },
+  {
+   "week": 46,
+   "stage": 4,
+   "app_week": "42K W2",
+   "workouts": [
+    {
+     "label": "D1 + Novice 1 B",
+     "gym": "Novice 1 B",
+     "cardio": "D1",
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "Intermediate 1",
+     "gym": "Intermediate 1",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D2",
+     "gym": null,
+     "cardio": "D2",
+     "weekday": null,
+     "long_run": true
+    }
+   ]
+  },
+  {
+   "week": 47,
+   "stage": 4,
+   "app_week": "42K W2",
+   "workouts": [
+    {
+     "label": "D4",
+     "gym": null,
+     "cardio": "D4",
+     "weekday": null,
+     "long_run": true
+    },
+    {
+     "label": "Intermediate 2",
+     "gym": "Intermediate 2",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D6",
+     "gym": null,
+     "cardio": "D6",
+     "weekday": null,
+     "long_run": true
+    },
+    {
+     "label": "Novice 1 A",
+     "gym": "Novice 1 A",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    }
+   ]
+  },
+  {
+   "week": 48,
+   "stage": 5,
+   "app_week": "42K W3",
+   "workouts": [
+    {
+     "label": "D1 + Novice 2 B",
+     "gym": "Novice 2 B",
+     "cardio": "D1",
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "Advanced 1",
+     "gym": "Advanced 1",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D2",
+     "gym": null,
+     "cardio": "D2",
+     "weekday": null,
+     "long_run": true
+    }
+   ]
+  },
+  {
+   "week": 49,
+   "stage": 5,
+   "app_week": "42K W3",
+   "workouts": [
+    {
+     "label": "D4",
+     "gym": null,
+     "cardio": "D4",
+     "weekday": null,
+     "long_run": true
+    },
+    {
+     "label": "Advanced 2",
+     "gym": "Advanced 2",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D6",
+     "gym": null,
+     "cardio": "D6",
+     "weekday": null,
+     "long_run": true
+    },
+    {
+     "label": "Novice 2 A",
+     "gym": "Novice 2 A",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    }
+   ]
+  },
+  {
+   "week": 50,
+   "stage": 5,
+   "app_week": "42K W4",
+   "workouts": [
+    {
+     "label": "D1 + Novice 2 B",
+     "gym": "Novice 2 B",
+     "cardio": "D1",
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "Advanced 1",
+     "gym": "Advanced 1",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D2",
+     "gym": null,
+     "cardio": "D2",
+     "weekday": null,
+     "long_run": true
+    }
+   ]
+  },
+  {
+   "week": 51,
+   "stage": 5,
+   "app_week": "42K W4",
+   "workouts": [
+    {
+     "label": "D4",
+     "gym": null,
+     "cardio": "D4",
+     "weekday": null,
+     "long_run": true
+    },
+    {
+     "label": "Advanced 2",
+     "gym": "Advanced 2",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D6",
+     "gym": null,
+     "cardio": "D6",
+     "weekday": null,
+     "long_run": true
+    },
+    {
+     "label": "Novice 2 A",
+     "gym": "Novice 2 A",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    }
+   ]
+  },
+  {
+   "week": 52,
+   "stage": 5,
+   "app_week": "42K W5",
+   "workouts": [
+    {
+     "label": "D1 + Novice 2 B",
+     "gym": "Novice 2 B",
+     "cardio": "D1",
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "Advanced 1",
+     "gym": "Advanced 1",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D2",
+     "gym": null,
+     "cardio": "D2",
+     "weekday": null,
+     "long_run": true
+    }
+   ]
+  },
+  {
+   "week": 53,
+   "stage": 5,
+   "app_week": "42K W5",
+   "workouts": [
+    {
+     "label": "D4",
+     "gym": null,
+     "cardio": "D4",
+     "weekday": null,
+     "long_run": true
+    },
+    {
+     "label": "Advanced 2",
+     "gym": "Advanced 2",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D6",
+     "gym": null,
+     "cardio": "D6",
+     "weekday": null,
+     "long_run": true
+    },
+    {
+     "label": "Novice 2 A",
+     "gym": "Novice 2 A",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    }
+   ]
+  },
+  {
+   "week": 54,
+   "stage": 5,
+   "app_week": "42K W6",
+   "workouts": [
+    {
+     "label": "D1 + Novice 2 B",
+     "gym": "Novice 2 B",
+     "cardio": "D1",
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "Advanced 1",
+     "gym": "Advanced 1",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D2",
+     "gym": null,
+     "cardio": "D2",
+     "weekday": null,
+     "long_run": true
+    }
+   ]
+  },
+  {
+   "week": 55,
+   "stage": 5,
+   "app_week": "42K W6",
+   "workouts": [
+    {
+     "label": "D4",
+     "gym": null,
+     "cardio": "D4",
+     "weekday": null,
+     "long_run": true
+    },
+    {
+     "label": "Advanced 2",
+     "gym": "Advanced 2",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D6",
+     "gym": null,
+     "cardio": "D6",
+     "weekday": null,
+     "long_run": true
+    },
+    {
+     "label": "Novice 2 A",
+     "gym": "Novice 2 A",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    }
+   ]
+  },
+  {
+   "week": 56,
+   "stage": 5,
+   "app_week": "42K W7",
+   "workouts": [
+    {
+     "label": "D1 + Novice 2 B",
+     "gym": "Novice 2 B",
+     "cardio": "D1",
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "Advanced 1",
+     "gym": "Advanced 1",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D2",
+     "gym": null,
+     "cardio": "D2",
+     "weekday": null,
+     "long_run": true
+    }
+   ]
+  },
+  {
+   "week": 57,
+   "stage": 5,
+   "app_week": "42K W7",
+   "workouts": [
+    {
+     "label": "D4",
+     "gym": null,
+     "cardio": "D4",
+     "weekday": null,
+     "long_run": true
+    },
+    {
+     "label": "Advanced 2",
+     "gym": "Advanced 2",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D6",
+     "gym": null,
+     "cardio": "D6",
+     "weekday": null,
+     "long_run": true
+    },
+    {
+     "label": "Novice 2 A",
+     "gym": "Novice 2 A",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    }
+   ]
+  },
+  {
+   "week": 58,
+   "stage": 5,
+   "app_week": "42K W8",
+   "workouts": [
+    {
+     "label": "D1 + Novice 2 B",
+     "gym": "Novice 2 B",
+     "cardio": "D1",
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "Advanced 1",
+     "gym": "Advanced 1",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D2",
+     "gym": null,
+     "cardio": "D2",
+     "weekday": null,
+     "long_run": true
+    }
+   ]
+  },
+  {
+   "week": 59,
+   "stage": 5,
+   "app_week": "42K W8",
+   "workouts": [
+    {
+     "label": "D4",
+     "gym": null,
+     "cardio": "D4",
+     "weekday": null,
+     "long_run": true
+    },
+    {
+     "label": "Advanced 2",
+     "gym": "Advanced 2",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D6",
+     "gym": null,
+     "cardio": "D6",
+     "weekday": null,
+     "long_run": true
+    },
+    {
+     "label": "Novice 2 A",
+     "gym": "Novice 2 A",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    }
+   ]
+  },
+  {
+   "week": 60,
+   "stage": 5,
+   "app_week": "42K W9",
+   "workouts": [
+    {
+     "label": "D1 + Novice 2 B",
+     "gym": "Novice 2 B",
+     "cardio": "D1",
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "Advanced 1",
+     "gym": "Advanced 1",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D2",
+     "gym": null,
+     "cardio": "D2",
+     "weekday": null,
+     "long_run": true
+    }
+   ]
+  },
+  {
+   "week": 61,
+   "stage": 5,
+   "app_week": "42K W9",
+   "workouts": [
+    {
+     "label": "D4",
+     "gym": null,
+     "cardio": "D4",
+     "weekday": null,
+     "long_run": true
+    },
+    {
+     "label": "Advanced 2",
+     "gym": "Advanced 2",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D6",
+     "gym": null,
+     "cardio": "D6",
+     "weekday": null,
+     "long_run": true
+    },
+    {
+     "label": "Novice 2 A",
+     "gym": "Novice 2 A",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    }
+   ]
+  },
+  {
+   "week": 62,
+   "stage": 5,
+   "app_week": "42K W10",
+   "workouts": [
+    {
+     "label": "D1 + Novice 2 B",
+     "gym": "Novice 2 B",
+     "cardio": "D1",
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "Advanced 1",
+     "gym": "Advanced 1",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D2",
+     "gym": null,
+     "cardio": "D2",
+     "weekday": null,
+     "long_run": true
+    }
+   ]
+  },
+  {
+   "week": 63,
+   "stage": 5,
+   "app_week": "42K W10",
+   "workouts": [
+    {
+     "label": "D4",
+     "gym": null,
+     "cardio": "D4",
+     "weekday": null,
+     "long_run": true
+    },
+    {
+     "label": "Advanced 2",
+     "gym": "Advanced 2",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D6",
+     "gym": null,
+     "cardio": "D6",
+     "weekday": null,
+     "long_run": true
+    },
+    {
+     "label": "Novice 2 A",
+     "gym": "Novice 2 A",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    }
+   ]
+  },
+  {
+   "week": 64,
+   "stage": 5,
+   "app_week": "42K W11",
+   "workouts": [
+    {
+     "label": "D1 + Novice 2 B",
+     "gym": "Novice 2 B",
+     "cardio": "D1",
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "Advanced 1",
+     "gym": "Advanced 1",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D2",
+     "gym": null,
+     "cardio": "D2",
+     "weekday": null,
+     "long_run": true
+    }
+   ]
+  },
+  {
+   "week": 65,
+   "stage": 5,
+   "app_week": "42K W11",
+   "workouts": [
+    {
+     "label": "D4",
+     "gym": null,
+     "cardio": "D4",
+     "weekday": null,
+     "long_run": true
+    },
+    {
+     "label": "Advanced 2",
+     "gym": "Advanced 2",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D6",
+     "gym": null,
+     "cardio": "D6",
+     "weekday": null,
+     "long_run": true
+    },
+    {
+     "label": "Novice 2 A",
+     "gym": "Novice 2 A",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    }
+   ]
+  },
+  {
+   "week": 66,
+   "stage": 5,
+   "app_week": "42K W12",
+   "workouts": [
+    {
+     "label": "D1 + Novice 2 B",
+     "gym": "Novice 2 B",
+     "cardio": "D1",
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "Advanced 1",
+     "gym": "Advanced 1",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D2",
+     "gym": null,
+     "cardio": "D2",
+     "weekday": null,
+     "long_run": true
+    }
+   ]
+  },
+  {
+   "week": 67,
+   "stage": 5,
+   "app_week": "42K W12",
+   "workouts": [
+    {
+     "label": "D4",
+     "gym": null,
+     "cardio": "D4",
+     "weekday": null,
+     "long_run": true
+    },
+    {
+     "label": "Advanced 2",
+     "gym": "Advanced 2",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D6",
+     "gym": null,
+     "cardio": "D6",
+     "weekday": null,
+     "long_run": true
+    },
+    {
+     "label": "Novice 2 A",
+     "gym": "Novice 2 A",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    }
+   ]
+  },
+  {
+   "week": 68,
+   "stage": 5,
+   "app_week": "42K W13",
+   "workouts": [
+    {
+     "label": "D1 + Novice 2 B",
+     "gym": "Novice 2 B",
+     "cardio": "D1",
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "Advanced 1",
+     "gym": "Advanced 1",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D2",
+     "gym": null,
+     "cardio": "D2",
+     "weekday": null,
+     "long_run": true
+    }
+   ]
+  },
+  {
+   "week": 69,
+   "stage": 5,
+   "app_week": "42K W13",
+   "workouts": [
+    {
+     "label": "D4",
+     "gym": null,
+     "cardio": "D4",
+     "weekday": null,
+     "long_run": true
+    },
+    {
+     "label": "Advanced 2",
+     "gym": "Advanced 2",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D6",
+     "gym": null,
+     "cardio": "D6",
+     "weekday": null,
+     "long_run": true
+    },
+    {
+     "label": "Novice 2 A",
+     "gym": "Novice 2 A",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    }
+   ]
+  },
+  {
+   "week": 70,
+   "stage": 5,
+   "app_week": "42K W14",
+   "workouts": [
+    {
+     "label": "D1 + Novice 2 B",
+     "gym": "Novice 2 B",
+     "cardio": "D1",
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "Advanced 1",
+     "gym": "Advanced 1",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D2",
+     "gym": null,
+     "cardio": "D2",
+     "weekday": null,
+     "long_run": true
+    }
+   ]
+  },
+  {
+   "week": 71,
+   "stage": 5,
+   "app_week": "42K W14",
+   "workouts": [
+    {
+     "label": "D4",
+     "gym": null,
+     "cardio": "D4",
+     "weekday": null,
+     "long_run": true
+    },
+    {
+     "label": "Advanced 2",
+     "gym": "Advanced 2",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D6",
+     "gym": null,
+     "cardio": "D6",
+     "weekday": null,
+     "long_run": true
+    },
+    {
+     "label": "Novice 2 A",
+     "gym": "Novice 2 A",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    }
+   ]
+  },
+  {
+   "week": 72,
+   "stage": 5,
+   "app_week": "42K W15",
+   "workouts": [
+    {
+     "label": "D1 + Novice 2 B",
+     "gym": "Novice 2 B",
+     "cardio": "D1",
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "Advanced 1",
+     "gym": "Advanced 1",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D2",
+     "gym": null,
+     "cardio": "D2",
+     "weekday": null,
+     "long_run": true
+    }
+   ]
+  },
+  {
+   "week": 73,
+   "stage": 5,
+   "app_week": "42K W15",
+   "workouts": [
+    {
+     "label": "D4",
+     "gym": null,
+     "cardio": "D4",
+     "weekday": null,
+     "long_run": true
+    },
+    {
+     "label": "Advanced 2",
+     "gym": "Advanced 2",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D6",
+     "gym": null,
+     "cardio": "D6",
+     "weekday": null,
+     "long_run": true
+    },
+    {
+     "label": "Novice 2 A",
+     "gym": "Novice 2 A",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    }
+   ]
+  },
+  {
+   "week": 74,
+   "stage": 5,
+   "app_week": "42K W16",
+   "workouts": [
+    {
+     "label": "D1 + Novice 2 B",
+     "gym": "Novice 2 B",
+     "cardio": "D1",
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "Advanced 1",
+     "gym": "Advanced 1",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D2",
+     "gym": null,
+     "cardio": "D2",
+     "weekday": null,
+     "long_run": true
+    }
+   ]
+  },
+  {
+   "week": 75,
+   "stage": 5,
+   "app_week": "42K W16",
+   "workouts": [
+    {
+     "label": "D4",
+     "gym": null,
+     "cardio": "D4",
+     "weekday": null,
+     "long_run": true
+    },
+    {
+     "label": "Advanced 2",
+     "gym": "Advanced 2",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    },
+    {
+     "label": "D6",
+     "gym": null,
+     "cardio": "D6",
+     "weekday": null,
+     "long_run": true
+    },
+    {
+     "label": "Novice 2 A",
+     "gym": "Novice 2 A",
+     "cardio": null,
+     "weekday": null,
+     "long_run": false
+    }
+   ]
+  }
+ ],
+ "sessions": {
+  "Beginner 1": {
+   "warmup": {
+    "note": "Circuit set: follow sequence",
+    "items": [
+     {
+      "name": "Kettlebell Halo *",
+      "sets": "15 reps"
+     },
+     {
+      "name": "Deltoid Circles *",
+      "sets": "45s"
+     },
+     {
+      "name": "Cobra To Mountain *",
+      "sets": "15 reps"
+     },
+     {
+      "name": "Prone Walkout *",
+      "sets": "45s"
+     }
+    ]
+   },
+   "workout": {
+    "items": [
+     {
+      "name": "Smith Machine Bench Press",
+      "sets": "10 · 10 · 10"
+     },
+     {
+      "name": "Machine Chest Press",
+      "sets": "10 · 10 · 10"
+     },
+     {
+      "name": "Machine Chest Flyes",
+      "sets": "10 · 10 · 10"
+     },
+     {
+      "name": "Cable Tricep Extension",
+      "sets": "10 · 10 · 10"
+     },
+     {
+      "name": "Cable Tricep Rope Push Down",
+      "sets": "10 · 10 · 10"
+     },
+     {
+      "name": "Triceps Kick Back",
+      "sets": "10 · 10 · 10"
+     },
+     {
+      "name": "Knee Tuck Hollow Hold",
+      "sets": "30s · 30s"
+     }
+    ]
+   }
+  },
+  "Beginner 2": {
+   "warmup": {
+    "note": "Circuit set: follow sequence",
+    "items": [
+     {
+      "name": "Prone Swimmers *",
+      "sets": "15 reps"
+     },
+     {
+      "name": "Deltoid Circles *",
+      "sets": "45s"
+     },
+     {
+      "name": "High Knees *",
+      "sets": "45s"
+     },
+     {
+      "name": "Cobra To Mountain *",
+      "sets": "15 reps"
+     }
+    ]
+   },
+   "workout": {
+    "items": [
+     {
+      "name": "Lat Pull Down",
+      "sets": "10 · 10 · 10"
+     },
+     {
+      "name": "Barbell Bent-over Row",
+      "sets": "10 · 10 · 10"
+     },
+     {
+      "name": "Machine Seated Row",
+      "sets": "10 · 10 · 10"
+     },
+     {
+      "name": "Dumbbell Bicep Curls",
+      "sets": "10 · 10 · 10"
+     },
+     {
+      "name": "Machine Bicep Curl",
+      "sets": "10 · 10 · 10"
+     },
+     {
+      "name": "Close Grip Bicep Curl",
+      "sets": "10 · 10 · 10"
+     }
+    ]
+   }
+  },
+  "Beginner 3": {
+   "warmup": {
+    "note": "Circuit set: follow sequence",
+    "items": [
+     {
+      "name": "Kettlebell Halo *",
+      "sets": "15 reps"
+     },
+     {
+      "name": "Deltoid Circles *",
+      "sets": "45s"
+     },
+     {
+      "name": "Prone Swimmers *",
+      "sets": "15 reps"
+     },
+     {
+      "name": "High Knees *",
+      "sets": "45s"
+     }
+    ]
+   },
+   "workout": {
+    "items": [
+     {
+      "name": "Machine Shoulder Press",
+      "sets": "10 · 10 · 10"
+     },
+     {
+      "name": "Dumbbell Lateral Raise",
+      "sets": "10 · 10 · 10"
+     },
+     {
+      "name": "Dumbbell Alternating Front Raise",
+      "sets": "10 · 10 · 10"
+     },
+     {
+      "name": "Machine Reverse Flyes",
+      "sets": "10 · 10 · 10"
+     },
+     {
+      "name": "Knee Tuck Hollow Hold",
+      "sets": "30s · 30s"
+     },
+     {
+      "name": "Alternating Leg Raise",
+      "sets": "30s · 30s"
+     },
+     {
+      "name": "Side Plank From Knees: Left",
+      "sets": "30s · 30s",
+      "note": "Unilateral: follow alternatively"
+     },
+     {
+      "name": "Side Plank From Knees: Right",
+      "sets": "30s · 30s"
+     }
+    ]
+   }
+  },
+  "Intermediate 1": {
+   "warmup": {
+    "note": "Circuit set: follow sequence",
+    "items": [
+     {
+      "name": "Kettlebell Halo",
+      "sets": "15 reps"
+     },
+     {
+      "name": "Deltoid Circles",
+      "sets": "45s"
+     },
+     {
+      "name": "Cobra To Mountain",
+      "sets": "15 reps"
+     },
+     {
+      "name": "Prone Walkout",
+      "sets": "45s"
+     }
+    ]
+   },
+   "workout": {
+    "items": [
+     {
+      "name": "Push Up - Normal",
+      "sets": "12 · 10 · 8"
+     },
+     {
+      "name": "Lat Pull Down",
+      "sets": "12 · 10 · 8"
+     },
+     {
+      "name": "Barbell Bent-over Row",
+      "sets": "12 · 10 · 8"
+     },
+     {
+      "name": "Smith Machine Bench Press",
+      "sets": "12 · 10 · 8"
+     },
+     {
+      "name": "Cable Machine Face Pull",
+      "sets": "12 · 10 · 8"
+     },
+     {
+      "name": "Cable Crossover Flyes",
+      "sets": "12 · 10 · 8"
+     },
+     {
+      "name": "High Plank",
+      "sets": "30s · 30s · 30s"
+     },
+     {
+      "name": "Butterfly Sit Ups",
+      "sets": "12 · 10 · 8"
+     }
+    ]
+   }
+  },
+  "Intermediate 2": {
+   "warmup": {
+    "note": "Circuit set: follow sequence",
+    "items": [
+     {
+      "name": "Prone Swimmers",
+      "sets": "15 reps"
+     },
+     {
+      "name": "Deltoid Circles",
+      "sets": "45s"
+     },
+     {
+      "name": "High Knees",
+      "sets": "45s"
+     },
+     {
+      "name": "Cobra To Mountain",
+      "sets": "15 reps"
+     }
+    ]
+   },
+   "workout": {
+    "items": [
+     {
+      "name": "Seated Military Press",
+      "sets": "12 · 10 · 8"
+     },
+     {
+      "name": "Dumbbell Side Lateral Raises",
+      "sets": "12 · 10 · 8"
+     },
+     {
+      "name": "Bent Over Y Raise",
+      "sets": "12 · 10 · 8"
+     },
+     {
+      "name": "Close Grip Bicep Curl",
+      "sets": "12 · 10 · 8"
+     },
+     {
+      "name": "Triceps Kick Back",
+      "sets": "12 · 10 · 8"
+     },
+     {
+      "name": "Barbell Bicep Curl",
+      "sets": "12 · 10 · 8"
+     },
+     {
+      "name": "Dead Bug",
+      "sets": "12 · 10 · 8"
+     },
+     {
+      "name": "Russian Twist",
+      "sets": "12 · 10 · 8"
+     }
+    ]
+   }
+  },
+  "Advanced 1": {
+   "warmup": {
+    "note": "Circuit set: follow sequence",
+    "items": [
+     {
+      "name": "Kettlebell Halo",
+      "sets": "15 reps"
+     },
+     {
+      "name": "Deltoid Circles",
+      "sets": "45s"
+     },
+     {
+      "name": "High Plank",
+      "sets": "45s"
+     },
+     {
+      "name": "Prone Walkout",
+      "sets": "45s"
+     }
+    ]
+   },
+   "workout": {
+    "items": [
+     {
+      "name": "Push Up - Normal",
+      "sets": "12 · 10 · 8 · 6"
+     },
+     {
+      "name": "Pull Ups",
+      "sets": "12 · 10 · 8 · 6"
+     },
+     {
+      "name": "Flat Dumbbell Press",
+      "sets": "12 · 10 · 8 · 6"
+     },
+     {
+      "name": "Barbell Bent-over Row",
+      "sets": "12 · 10 · 8 · 6"
+     },
+     {
+      "name": "Cable Machine Crossover Upper Chest",
+      "sets": "12 · 10 · 8"
+     },
+     {
+      "name": "Dumbbell Renegade Rows: Left",
+      "sets": "12 · 10 · 8",
+      "note": "Unilateral: follow alternatively"
+     },
+     {
+      "name": "Dumbbell Renegade Rows: Right",
+      "sets": "12 · 10 · 8"
+     },
+     {
+      "name": "Plank Walkout",
+      "sets": "30s · 30s · 30s"
+     },
+     {
+      "name": "Russian Twist",
+      "sets": "12 · 10 · 8"
+     },
+     {
+      "name": "Single Leg Raise Ab Crunch: Left",
+      "sets": "12 · 10 · 8",
+      "note": "Unilateral: follow alternatively"
+     },
+     {
+      "name": "Single Leg Raise Ab Crunch: Right",
+      "sets": "12 · 10 · 8"
+     }
+    ]
+   }
+  },
+  "Advanced 2": {
+   "warmup": {
+    "note": "Circuit set: follow sequence",
+    "items": [
+     {
+      "name": "Prone Swimmers",
+      "sets": "15 reps"
+     },
+     {
+      "name": "Deltoid Circles",
+      "sets": "45s"
+     },
+     {
+      "name": "High Knees",
+      "sets": "45s"
+     },
+     {
+      "name": "Push Up - Hand Release",
+      "sets": "45s"
+     }
+    ]
+   },
+   "workout": {
+    "items": [
+     {
+      "name": "Dumbbell Seated Overhead Press",
+      "sets": "12 · 10 · 8 · 6"
+     },
+     {
+      "name": "Cable Lateral Raises: Left",
+      "sets": "12 · 10 · 8",
+      "note": "Unilateral: follow alternatively"
+     },
+     {
+      "name": "Cable Lateral Raises: Right",
+      "sets": "12 · 10 · 8"
+     },
+     {
+      "name": "1-arm Front Raise: Left",
+      "sets": "12 · 10 · 8",
+      "note": "Unilateral: follow alternatively"
+     },
+     {
+      "name": "1-arm Front Raise: Right",
+      "sets": "12 · 10 · 8"
+     },
+     {
+      "name": "Dumbbell Tricep Extension",
+      "sets": "12 · 10 · 8 · 6"
+     },
+     {
+      "name": "Close Grip Bicep Curl",
+      "sets": "12 · 10 · 8"
+     },
+     {
+      "name": "Triceps Kick Back",
+      "sets": "12 · 10 · 8 · 6"
+     },
+     {
+      "name": "Dumbbell Bicep Curls",
+      "sets": "12 · 10 · 8 · 6"
+     },
+     {
+      "name": "Weighted Sit Ups",
+      "sets": "12 · 10 · 8"
+     }
+    ]
+   }
+  },
+  "Novice 1 A": {
+   "subtitle": "PUSH",
+   "workout": {
+    "items": [
+     {
+      "name": "Machine Chest Press",
+      "sets": "2 × 10"
+     },
+     {
+      "name": "Machine Shoulder Press",
+      "sets": "2 × 10"
+     },
+     {
+      "name": "Machine Chest Flyes",
+      "sets": "2 × 10"
+     },
+     {
+      "name": "Cable Tricep Rope Push Down",
+      "sets": "2 × 10"
+     },
+     {
+      "name": "Cable Tricep Extension (overhead)",
+      "sets": "2 × 10"
+     }
+    ]
+   }
+  },
+  "Novice 1 B": {
+   "subtitle": "PULL",
+   "workout": {
+    "items": [
+     {
+      "name": "Lat Pull Down",
+      "sets": "2 × 10"
+     },
+     {
+      "name": "Machine Seated Row",
+      "sets": "2 × 10"
+     },
+     {
+      "name": "Machine Bicep Curl",
+      "sets": "2 × 10"
+     },
+     {
+      "name": "Machine Reverse Flyes",
+      "sets": "2 × 10"
+     },
+     {
+      "name": "Dumbbell Hammer Curl",
+      "sets": "2 × 10"
+     }
+    ]
+   }
+  },
+  "Novice 2 A": {
+   "subtitle": "PUSH",
+   "workout": {
+    "items": [
+     {
+      "name": "Machine Shoulder Press",
+      "sets": "3 × 10"
+     },
+     {
+      "name": "Dumbbell Lateral Raise",
+      "sets": "3 × 10"
+     },
+     {
+      "name": "Machine Chest Press",
+      "sets": "3 × 10"
+     },
+     {
+      "name": "Machine Chest Flyes",
+      "sets": "3 × 10"
+     },
+     {
+      "name": "Cable Tricep Rope Push Down",
+      "sets": "3 × 10"
+     },
+     {
+      "name": "Cable Tricep Extension (overhead)",
+      "sets": "3 × 10"
+     }
+    ]
+   }
+  },
+  "Novice 2 B": {
+   "subtitle": "PULL",
+   "workout": {
+    "items": [
+     {
+      "name": "Lat Pull Down",
+      "sets": "3 × 10"
+     },
+     {
+      "name": "Machine Seated Row",
+      "sets": "3 × 10"
+     },
+     {
+      "name": "Cable Machine Face Pull",
+      "sets": "3 × 10"
+     },
+     {
+      "name": "Dumbbell Bicep Curls",
+      "sets": "3 × 10"
+     },
+     {
+      "name": "Machine Bicep Curl",
+      "sets": "3 × 10"
+     },
+     {
+      "name": "Close Grip Bicep Curl",
+      "sets": "3 × 10"
+     }
+    ]
+   }
+  },
+  "Novice 0": {
+   "push": [
+    {
+     "name": "Machine Chest Press",
+     "sets": "10 · 10"
+    },
+    {
+     "name": "Machine Shoulder Press",
+     "sets": "10 · 10"
+    },
+    {
+     "name": "Cable Tricep Rope Push Down",
+     "sets": "10 · 10"
+    }
+   ],
+   "pull": [
+    {
+     "name": "Lat Pull Down",
+     "sets": "10 · 10"
+    },
+    {
+     "name": "Machine Seated Row",
+     "sets": "10 · 10"
+    },
+    {
+     "name": "Machine Bicep Curl",
+     "sets": "10 · 10"
+    }
+   ],
+   "how_to": [
+    "Walk easily for 3–5 min to warm up",
+    "Pick a light weight and stop each set with 3 or 4 reps left in you",
+    "Rest 60–90 s between sets",
+    "When 12 reps feel easy, go up by the smallest step"
+   ]
+  }
+ },
+ "star_note": "* Not in your Cult screenshots. Filled in to follow the app's warm-up pattern.",
+ "treadmill": {
+  "Time": "20–25 min",
+  "Incline": "3–5%",
+  "Speed": "4–5 km/h",
+  "note": "Don't hold the rails. You should be able to talk throughout."
+ },
+ "diet": {
+  "menu": {
+   "Mon": {
+    "snack": "2 boiled eggs",
+    "lunch": [
+     "Chicken tikka 150 g",
+     "1 roti",
+     "100 g curd"
+    ],
+    "dinner": [
+     "Chole masala 150 g",
+     "1 roti",
+     "150 g curd"
+    ],
+    "kcal_weeks_1_19": "1,910 kcal",
+    "protein_weeks_1_19": "160 g protein"
+   },
+   "Tue": {
+    "snack": "2 boiled eggs",
+    "lunch": [
+     "Soya keema matar 160 g",
+     "1 roti",
+     "150 g curd"
+    ],
+    "dinner": [
+     "Chicken curry 150 g",
+     "145 g rice"
+    ],
+    "kcal_weeks_1_19": "2,020 kcal",
+    "protein_weeks_1_19": "178 g protein"
+   },
+   "Wed": {
+    "snack": "2 boiled eggs",
+    "lunch": [
+     "Rajma 150 g",
+     "115 g rice",
+     "200 g curd"
+    ],
+    "dinner": [
+     "Pepper chicken 150 g",
+     "1 roti",
+     "100 g curd"
+    ],
+    "kcal_weeks_1_19": "1,910 kcal",
+    "protein_weeks_1_19": "162 g protein"
+   },
+   "Thu": {
+    "snack": "30 g roasted chana",
+    "lunch": [
+     "Chicken tikka rolls:",
+     "150 g chicken, 2 rotis",
+     "100 g curd dip"
+    ],
+    "dinner": [
+     "Egg curry, 4 eggs",
+     "115 g rice"
+    ],
+    "kcal_weeks_1_19": "2,040 kcal",
+    "protein_weeks_1_19": "164 g protein"
+   },
+   "Fri": {
+    "snack": "2 boiled eggs + 2 egg whites",
+    "lunch": [
+     "Paneer bhurji, 100 g paneer",
+     "1 roti",
+     "150 g curd"
+    ],
+    "dinner": [
+     "Soya chunk curry 160 g",
+     "115 g rice",
+     "100 g curd"
+    ],
+    "kcal_weeks_1_19": "1,980 kcal",
+    "protein_weeks_1_19": "159 g protein"
+   },
+   "Sat": {
+    "snack": "2 boiled eggs",
+    "lunch": [
+     "Thick moong dal 220 g",
+     "115 g rice",
+     "200 g curd"
+    ],
+    "dinner": [
+     "Tandoori chicken 150 g",
+     "1 roti",
+     "100 g curd"
+    ],
+    "kcal_weeks_1_19": "2,000 kcal",
+    "protein_weeks_1_19": "164 g protein"
+   },
+   "Sun": {
+    "snack": "2 boiled eggs",
+    "lunch": [
+     "Soya keema matar 160 g",
+     "1 roti",
+     "150 g curd"
+    ],
+    "dinner": [
+     "Egg bhurji, 4 eggs",
+     "1 roti",
+     "100 g curd"
+    ],
+    "kcal_weeks_1_19": "1,960 kcal",
+    "protein_weeks_1_19": "161 g protein"
+   }
+  },
+  "every_day": {
+   "Shake": "2 scoops whey, 200 ml toned milk, 1 banana, 1 tbsp ground flax, 5 g creatine",
+   "Milk": "1 glass of toned milk (250 ml), any time",
+   "Fruit": "1 guava, orange or mosambi, any time",
+   "Vegetables": "about 150 g at lunch and 150 g at dinner, cooked or as salad"
+  },
+  "add_ons": {
+   "MMA days": "1 extra before training. The totals above count it on Tue, Thu and Sat.",
+   "Long run days, from 21K": "2 extras: one before, one after",
+   "Weeks 48–75, every day": "1 more glass of milk and 1 more extra"
+  },
+  "one_extra": "1 banana, 1 roti, 80 g cooked rice, 1 slice of bread with jam, or 1 medium potato.",
+  "daily_average": "about 1,970 kcal in weeks 1–47 and 2,220 kcal in weeks 48–75, before long run extras.",
+  "times": {
+   "Before training": [
+    "6:00 AM: banana from the shake",
+    "4:45 PM: shake",
+    "–"
+   ],
+   "Training": [
+    "6:30 AM",
+    "6:30 PM",
+    "–"
+   ],
+   "Coffee + snack": [
+    "8:30 AM",
+    "9:00 AM",
+    "9:00 AM"
+   ],
+   "Lunch": [
+    "1:00 PM",
+    "1:30 PM",
+    "1:30 PM"
+   ],
+   "Shake": [
+    "4:45 PM, without the banana",
+    "4:45 PM",
+    "4:45 PM"
+   ],
+   "Dinner": [
+    "8:30 PM",
+    "9:00 PM",
+    "9:00 PM"
+   ]
+  },
+  "times_columns": [
+   "Morning training",
+   "Evening training",
+   "Rest day"
+  ],
+  "notes": [
+   "Measure chicken, soya, rajma and chole without the gravy. Coffee is black or with a splash of milk, no sugar.",
+   "Swaps: 150 g chicken = 200 g rohu = 160 g soya with 100 g curd. Lunch and dinner can trade places."
+  ]
+ },
+ "care": {
+  "daily": {
+   "Morning": [
+    "Face: cleanser, vitamin C serum, moisturizer",
+    "SPF 50 on face, neck, forearms, hands and tattoo",
+    "SPF lip balm",
+    "Brush + tongue scraper",
+    "Antiperspirant + perfume",
+    "Sunglasses outdoors"
+   ],
+   "During the day": [
+    "Monitor at eye level, feet flat",
+    "Stand up every 45 min"
+   ],
+   "Before runs": [
+    "Anti-chafe balm on inner thighs and underarms"
+   ],
+   "After training": [
+    "Shower within 30 min",
+    "AHA-BHA body wash on chest and back on MMA days + Sunday, normal soap on other days",
+    "Shampoo + conditioner Tue/Thu/Sat/Sun, water rinse on other days",
+    "Urea lotion on damp skin",
+    "Rinse and dry mouthguard, air out gloves, wash wraps + rashguard",
+    "Antifungal powder on feet + groin on MMA days"
+   ],
+   "Night": [
+    "Face: cleanser, retinoid (Mon/Wed/Fri), moisturizer on face, neck and under eyes",
+    "Urea lotion on forearm + buttock patches",
+    "Coconut oil on beard, moisturizer on hands + feet",
+    "Brush + floss",
+    "Band pull-aparts 2x15 + chin tucks",
+    "Stretch or foam roll 10 min",
+    "Screens off 30 min before bed, 7–8 hrs sleep"
+   ]
+  },
+  "weekly_sunday": [
+   "Beard trim + clean neck and cheek lines",
+   "Trim chest, stomach, armpits",
+   "Eyebrows, nose + ear hair",
+   "Nails",
+   "Pumice on palm calluses + heels",
+   "Change pillowcase, wash towels",
+   "Wipe and air-dry gloves + headgear, deep-wash shin guards",
+   "Clean shoes, iron the week's clothes",
+   "Skin check: ringworm, ingrown hairs, ear swelling",
+   "Face exfoliation: only after 2–3 months on the retinoid, and skip the retinoid that night"
+  ],
+  "monthly_occasional": [
+   "Haircut every 3–4 weeks",
+   "Progress + hairline photos every 4 weeks",
+   "Check running shoes monthly, replace at around 500–800 km",
+   "Massage every 4–8 weeks (optional)",
+   "New mouthguard every 3–4 months",
+   "Tailor or replace clothes after each training phase",
+   "Dentist cleaning every 6 months + whitening"
+  ],
+  "yearly_first_time_now": [
+   "Blood tests: vitamin D, B12, lipids, HbA1c, thyroid, iron, liver, kidney, testosterone",
+   "BP check",
+   "Dermatologist, eye check"
+  ],
+  "yearly_note": "Do the blood tests and BP check now, before the training gets harder. If you get chest pain, faint or feel unusually breathless, stop and see a doctor.",
+  "always": [
+   "No smoking, low alcohol + sugar",
+   "AQI above 200: train indoors. N95 on bad days, HEPA purifier in the bedroom",
+   "Reading + journaling, or 10 min meditation",
+   "Presence: smile, eye contact, voice, body language"
+  ]
+ },
+ "old_labels": {
+  "1.0": "D1 + Beginner 1",
+  "1.1": "D2 + Beginner 2",
+  "1.2": "D3 + Beginner 3",
+  "2.0": "D1 + Beginner 1",
+  "2.1": "D2 + Beginner 2",
+  "2.2": "D3 + Beginner 3",
+  "3.0": "D1 + Beginner 1",
+  "3.1": "D2 + Beginner 2",
+  "3.2": "D3 + Beginner 3",
+  "4.0": "D1 + Beginner 1",
+  "4.1": "D2 + Beginner 2",
+  "4.2": "D3 + Beginner 3",
+  "5.0": "D1 + Beginner 1",
+  "5.1": "D2 + Beginner 2",
+  "5.2": "D3 + Beginner 3",
+  "6.0": "D1 + Beginner 1",
+  "6.1": "D2 + Beginner 2",
+  "6.2": "D3 + Beginner 3",
+  "7.0": "D1 + Beginner 1",
+  "7.1": "D2 + Beginner 2",
+  "7.2": "D3 + Beginner 3",
+  "8.0": "D1 + Beginner 1",
+  "8.1": "D2 + Beginner 2",
+  "8.2": "D3 + Beginner 3",
+  "9.0": "D1 + Beginner 1",
+  "9.1": "D2 + Beginner 2",
+  "9.2": "D3 + Beginner 3",
+  "10.0": "D1 + Beginner 1",
+  "10.1": "D2 + Beginner 2",
+  "10.2": "D3 + Beginner 3",
+  "11.0": "D1 + Beginner 1",
+  "11.1": "D2 + Beginner 2",
+  "11.2": "D3 + Beginner 3",
+  "12.0": "D1 + Beginner 1",
+  "12.1": "D2 + Beginner 2",
+  "12.2": "D3 + Beginner 3",
+  "13.0": "D1 + Beginner 1",
+  "13.1": "D2 + Beginner 2",
+  "13.2": "D3 + Beginner 3",
+  "14.0": "D1 + Beginner 1",
+  "14.1": "D2 + Beginner 2",
+  "14.2": "D3 + Beginner 3",
+  "15.0": "Run 1",
+  "15.1": "Intermediate 1",
+  "15.2": "Run 2",
+  "15.3": "Intermediate 2",
+  "15.4": "Run 3",
+  "16.0": "D1",
+  "16.1": "Intermediate 1",
+  "16.2": "D3 + Novice 1 A",
+  "17.0": "D4 + Novice 1 B",
+  "17.1": "Intermediate 2",
+  "17.2": "D6",
+  "18.0": "D1",
+  "18.1": "Intermediate 1",
+  "18.2": "D3 + Novice 1 A",
+  "19.0": "D4 + Novice 1 B",
+  "19.1": "Intermediate 2",
+  "19.2": "D6",
+  "20.0": "D1",
+  "20.1": "Intermediate 1",
+  "20.2": "D3 + Novice 1 A",
+  "21.0": "D4 + Novice 1 B",
+  "21.1": "Intermediate 2",
+  "21.2": "D6",
+  "22.0": "D1",
+  "22.1": "Intermediate 1",
+  "22.2": "D3 + Novice 1 A",
+  "23.0": "D4 + Novice 1 B",
+  "23.1": "Intermediate 2",
+  "23.2": "D6",
+  "24.0": "D1",
+  "24.1": "Intermediate 1",
+  "24.2": "D3 + Novice 1 A",
+  "25.0": "D4 + Novice 1 B",
+  "25.1": "Intermediate 2",
+  "25.2": "D6",
+  "26.0": "D1",
+  "26.1": "Intermediate 1",
+  "26.2": "D3 + Novice 1 A",
+  "27.0": "D4 + Novice 1 B",
+  "27.1": "Intermediate 2",
+  "27.2": "D6",
+  "28.0": "D1",
+  "28.1": "Intermediate 1",
+  "28.2": "D3 + Novice 1 A",
+  "29.0": "D4 + Novice 1 B",
+  "29.1": "Intermediate 2",
+  "29.2": "D6",
+  "30.0": "D1",
+  "30.1": "Intermediate 1",
+  "30.2": "D3 + Novice 1 A",
+  "31.0": "D4 + Novice 1 B",
+  "31.1": "Intermediate 2",
+  "31.2": "D6",
+  "32.0": "D1",
+  "32.1": "Intermediate 1",
+  "32.2": "D3 + Novice 1 A",
+  "33.0": "D4 + Novice 1 B",
+  "33.1": "Intermediate 2",
+  "33.2": "D6",
+  "34.0": "D1",
+  "34.1": "Intermediate 1",
+  "34.2": "D3 + Novice 1 A",
+  "35.0": "D4 + Novice 1 B",
+  "35.1": "Intermediate 2",
+  "35.2": "D6",
+  "36.0": "D1",
+  "36.1": "Intermediate 1",
+  "36.2": "D3 + Novice 1 A",
+  "37.0": "D4 + Novice 1 B",
+  "37.1": "Intermediate 2",
+  "37.2": "D6",
+  "38.0": "D1 + Novice 1 B",
+  "38.1": "Intermediate 1",
+  "38.2": "D2",
+  "39.0": "D4",
+  "39.1": "Intermediate 2",
+  "39.2": "D6",
+  "39.3": "Novice 1 A",
+  "40.0": "D1 + Novice 1 B",
+  "40.1": "Intermediate 1",
+  "40.2": "D2",
+  "41.0": "D4",
+  "41.1": "Intermediate 2",
+  "41.2": "D6",
+  "41.3": "Novice 1 A",
+  "42.0": "D1 + Novice 2 B",
+  "42.1": "Advanced 1",
+  "42.2": "D2",
+  "43.0": "D4",
+  "43.1": "Advanced 2",
+  "43.2": "D6",
+  "43.3": "Novice 2 A",
+  "44.0": "D1 + Novice 2 B",
+  "44.1": "Advanced 1",
+  "44.2": "D2",
+  "45.0": "D4",
+  "45.1": "Advanced 2",
+  "45.2": "D6",
+  "45.3": "Novice 2 A",
+  "46.0": "D1 + Novice 2 B",
+  "46.1": "Advanced 1",
+  "46.2": "D2",
+  "47.0": "D4",
+  "47.1": "Advanced 2",
+  "47.2": "D6",
+  "47.3": "Novice 2 A",
+  "48.0": "D1 + Novice 2 B",
+  "48.1": "Advanced 1",
+  "48.2": "D2",
+  "49.0": "D4",
+  "49.1": "Advanced 2",
+  "49.2": "D6",
+  "49.3": "Novice 2 A",
+  "50.0": "D1 + Novice 2 B",
+  "50.1": "Advanced 1",
+  "50.2": "D2",
+  "51.0": "D4",
+  "51.1": "Advanced 2",
+  "51.2": "D6",
+  "51.3": "Novice 2 A",
+  "52.0": "D1 + Novice 2 B",
+  "52.1": "Advanced 1",
+  "52.2": "D2",
+  "53.0": "D4",
+  "53.1": "Advanced 2",
+  "53.2": "D6",
+  "53.3": "Novice 2 A",
+  "54.0": "D1 + Novice 2 B",
+  "54.1": "Advanced 1",
+  "54.2": "D2",
+  "55.0": "D4",
+  "55.1": "Advanced 2",
+  "55.2": "D6",
+  "55.3": "Novice 2 A",
+  "56.0": "D1 + Novice 2 B",
+  "56.1": "Advanced 1",
+  "56.2": "D2",
+  "57.0": "D4",
+  "57.1": "Advanced 2",
+  "57.2": "D6",
+  "57.3": "Novice 2 A",
+  "58.0": "D1 + Novice 2 B",
+  "58.1": "Advanced 1",
+  "58.2": "D2",
+  "59.0": "D4",
+  "59.1": "Advanced 2",
+  "59.2": "D6",
+  "59.3": "Novice 2 A",
+  "60.0": "D1 + Novice 2 B",
+  "60.1": "Advanced 1",
+  "60.2": "D2",
+  "61.0": "D4",
+  "61.1": "Advanced 2",
+  "61.2": "D6",
+  "61.3": "Novice 2 A",
+  "62.0": "D1 + Novice 2 B",
+  "62.1": "Advanced 1",
+  "62.2": "D2",
+  "63.0": "D4",
+  "63.1": "Advanced 2",
+  "63.2": "D6",
+  "63.3": "Novice 2 A",
+  "64.0": "D1 + Novice 2 B",
+  "64.1": "Advanced 1",
+  "64.2": "D2",
+  "65.0": "D4",
+  "65.1": "Advanced 2",
+  "65.2": "D6",
+  "65.3": "Novice 2 A",
+  "66.0": "D1 + Novice 2 B",
+  "66.1": "Advanced 1",
+  "66.2": "D2",
+  "67.0": "D4",
+  "67.1": "Advanced 2",
+  "67.2": "D6",
+  "67.3": "Novice 2 A",
+  "68.0": "D1 + Novice 2 B",
+  "68.1": "Advanced 1",
+  "68.2": "D2",
+  "69.0": "D4",
+  "69.1": "Advanced 2",
+  "69.2": "D6",
+  "69.3": "Novice 2 A"
+ }
+}

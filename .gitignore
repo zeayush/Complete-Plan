@@ -1,0 +1,9 @@
+.DS_Store
+build/
+backups/
+previews/
+stage-*/
+xcuserdata/
+project.xcworkspace/
+*.sqlite*
+*.mobileprovision
